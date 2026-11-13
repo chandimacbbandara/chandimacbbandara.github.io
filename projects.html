@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="All projects by Chandima Bandara — web apps, mobile, AI & ML systems." />
+  <meta property="og:title" content="Projects — Chandima Bandara" />
+  <meta property="og:description" content="Selected full-stack, data science, and applied AI projects." />
+  <meta property="og:image" content="https://chandimacbbandara.github.io/assets/images/DenguRadar/Archiment%20gallery/0E9A9527.jpg" />
   <title>Projects — Chandima Bandara</title>
     <script>
     /* set theme + js flag before first paint */
@@ -20,8 +23,9 @@
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="css/lab.css" />
+  <link rel="stylesheet" href="css/observatory.css" />
 </head>
-<body>
+<body class="listing-page">
 
 <div class="grain"></div>
 <div class="cursor-dot" id="cdot"></div>
@@ -64,14 +68,15 @@
 </div>
 
 <main>
-  <section id="projects" style="border-top:none; padding-top:140px;">
+  <section id="projects" class="project-index-section">
     <div class="wrap">
       <div class="projects-head reveal">
-        <span class="eyebrow">All Work</span>
-        <h1 style="font-family:var(--display); font-weight:700; font-size:clamp(34px,5vw,56px); letter-spacing:-.02em; max-width:14ch;">Projects &amp; case studies</h1>
+        <span class="eyebrow">Portfolio index / 2026</span>
+        <h1>Work with a signal.</h1>
+        <p>Three flagship systems first. The rest of the observatory index below.</p>
       </div>
 
-      <div class="project-filters reveal">
+      <div class="project-filters reveal" aria-label="Filter projects">
         <button class="filter-btn active" data-filter="all">all</button>
         <button class="filter-btn" data-filter="web">web apps</button>
         <button class="filter-btn" data-filter="mobile">mobile</button>
@@ -79,186 +84,30 @@
         <button class="filter-btn" data-filter="event">events</button>
       </div>
 
-      <div class="projects-grid">
+      <div class="featured-work">
+        <article class="featured-project reveal" data-category="event">
+          <img src="assets/images/DenguRadar/Archiment gallery/0E9A9527.jpg" alt="DengueRadar team at Data Odyssey 2026" loading="eager" />
+          <div class="featured-copy"><span class="index">01 / Data Odyssey 2026 / 2nd runners up</span><h3>DengueRadar — real-time dengue risk mapping</h3><p>AI-powered public-health mapping that turns weather, historical cases, and environmental signals into district-level risk forecasts.</p><div class="project-tech"><span>React</span><span>Node.js</span><span>Python</span><span>ML</span><span>Leaflet</span></div><div class="project-links"><a href="dengue-radar.html">Case study →</a><a href="http://145.223.22.182:3000/" target="_blank" rel="noopener">Live demo ↗</a></div></div>
+        </article>
+        <article class="featured-project reveal reveal-delay-1" data-category="ai">
+          <img src="assets/images/resume screening/home.png" alt="AI Resume Screening System" loading="lazy" />
+          <div class="featured-copy"><span class="index">02 / AI &amp; LLM</span><h3>AI-powered resume screening</h3><p>RAG-based evaluation for matching resumes to job descriptions with semantic search and structured scoring.</p><div class="project-links"><a href="resume-screening.html">Case study →</a><a href="https://huggingface.co/spaces/chandimabandara/Resume-Screening-System" target="_blank" rel="noopener">Try it ↗</a></div></div>
+        </article>
+        <article class="featured-project reveal reveal-delay-2" data-category="ai">
+          <img src="https://raw.githubusercontent.com/chandimacbbandara/AI-Car-Damage-Detection-System/main/evidence/Screenshot%20from%202026-06-09%2014-32-03.png" alt="AI Car Damage Detection" loading="lazy" />
+          <div class="featured-copy"><span class="index">03 / Computer vision</span><h3>AI car damage detection</h3><p>Before/after inspection pipeline using YOLOv8 detection and ResNet-18 verification.</p><div class="project-links"><a href="car-damage-detection.html">Case study →</a><a href="https://huggingface.co/spaces/chandimabandara/AI-Car-Damage-Detection-System" target="_blank" rel="noopener">Try it ↗</a></div></div>
+        </article>
+      </div>
 
-        <div class="project-card reveal" data-category="web">
-          <div class="card-thumb">
-            <span class="card-category">Web App</span>
-            <img src="assets/images/SCMS/Screenshot from 2026-04-30 23-38-25.png" alt="SCMS Web" loading="lazy" />
-          </div>
-          <div class="card-body">
-            <h3>Student Concern Management System — Web</h3>
-            <p>Centralised platform with AI moderation, role dashboards, and concern lifecycle management.</p>
-            <div class="card-tags">
-              <span class="card-tag">Spring Boot</span><span class="card-tag">Java</span><span class="card-tag">MySQL</span>
-            </div>
-            <div class="card-links">
-              <a href="scms-web.html">Case Study →</a>
-              <a href="http://168.231.122.124:8070/" target="_blank" rel="noopener">Live Demo →</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="project-card reveal" data-category="mobile">
-          <div class="card-thumb">
-            <span class="card-category">Mobile App</span>
-            <img src="assets/images/SCMS-mobile/1778121987356.jpeg" alt="SCMS Mobile" loading="lazy" />
-          </div>
-          <div class="card-body">
-            <h3>Student Concern Management System — Mobile</h3>
-            <p>MERN-stack mobile app with JWT auth, triage workflows, and multi-role access.</p>
-            <div class="card-tags">
-              <span class="card-tag">React Native</span><span class="card-tag">Node.js</span><span class="card-tag">MongoDB</span>
-            </div>
-            <div class="card-links">
-              <a href="scms-mobile.html">Case Study →</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="project-card reveal" data-category="ai">
-          <div class="card-thumb">
-            <span class="card-category">AI / NLP</span>
-            <img src="assets/images/semantic-priority/home.png" alt="Semantic Priority" loading="lazy" />
-          </div>
-          <div class="card-body">
-            <h3>Semantic Priority Analysis — LMS Triage</h3>
-            <p>Transformer-based ticket classifier that intelligently prioritises LMS support requests.</p>
-            <div class="card-tags">
-              <span class="card-tag">Python</span><span class="card-tag">Transformers</span><span class="card-tag">NLP</span>
-            </div>
-            <div class="card-links">
-              <a href="semantic-priority.html">Case Study →</a>
-              <a href="https://huggingface.co/spaces/chandimabandara/lms-priority-analyser" target="_blank" rel="noopener">Try it →</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="project-card reveal" data-category="ai">
-          <div class="card-thumb">
-            <span class="card-category">Machine Learning</span>
-            <img src="assets/images/stress prediction AI/Accuracy graph.png" alt="Mental Health Detection" loading="lazy" />
-          </div>
-          <div class="card-body">
-            <h3>Student Mental Health Early Detection</h3>
-            <p>TensorFlow MLP pipeline identifying at-risk students from academic &amp; stress indicators.</p>
-            <div class="card-tags">
-              <span class="card-tag">Python</span><span class="card-tag">TensorFlow</span><span class="card-tag">ML</span>
-            </div>
-            <div class="card-links">
-              <a href="mental-health.html">Case Study →</a>
-              <a href="https://huggingface.co/spaces/chandimabandara/stress-level-prediction-ai" target="_blank" rel="noopener">Try it →</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="project-card reveal" data-category="web">
-          <div class="card-thumb">
-            <span class="card-category">Web App</span>
-            <img src="assets/images/VeloRent/Screenshot 2025-10-24 110126.png" alt="VeloRent" loading="lazy" />
-          </div>
-          <div class="card-body">
-            <h3>VeloRent — Car Rental System</h3>
-            <p>Secure rental platform with 2FA, RBAC for four roles, booking workflows, and fleet dashboards.</p>
-            <div class="card-tags">
-              <span class="card-tag">Java</span><span class="card-tag">Spring Boot</span><span class="card-tag">MySQL</span>
-            </div>
-            <div class="card-links">
-              <a href="velorent.html">Case Study →</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="project-card reveal" data-category="ai">
-          <div class="card-thumb">
-            <span class="card-category">AI / LLM</span>
-            <img src="assets/images/resume screening/home.png" alt="Resume Screening" loading="lazy" />
-          </div>
-          <div class="card-body">
-            <h3>AI-Powered Resume Screening System</h3>
-            <p>RAG tool that auto-evaluates resumes against JDs using LLMs and semantic search.</p>
-            <div class="card-tags">
-              <span class="card-tag">LangChain</span><span class="card-tag">RAG</span><span class="card-tag">FAISS</span>
-            </div>
-            <div class="card-links">
-              <a href="resume-screening.html">Case Study →</a>
-              <a href="https://huggingface.co/spaces/chandimabandara/Resume-Screening-System" target="_blank" rel="noopener">Try it →</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="project-card reveal" data-category="ai">
-          <div class="card-thumb">
-            <span class="card-category">Computer Vision</span>
-            <img src="https://raw.githubusercontent.com/chandimacbbandara/AI-Car-Damage-Detection-System/main/evidence/Screenshot%20from%202026-06-09%2014-32-03.png" alt="Car Damage Detection" loading="lazy" />
-          </div>
-          <div class="card-body">
-            <h3>AI Car Damage Detection &amp; Verification</h3>
-            <p>Before/after vehicle inspection pipeline using YOLOv8 detection and ResNet-18 verification.</p>
-            <div class="card-tags">
-              <span class="card-tag">YOLOv8</span><span class="card-tag">ResNet-18</span><span class="card-tag">OpenCV</span>
-            </div>
-            <div class="card-links">
-              <a href="car-damage-detection.html">Case Study →</a>
-              <a href="https://huggingface.co/spaces/chandimabandara/AI-Car-Damage-Detection-System" target="_blank" rel="noopener">Try it →</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="project-card reveal" data-category="event">
-          <div class="card-thumb">
-            <span class="card-category">AI / Public Health 🥉</span>
-            <img src="assets/images/DenguRadar/Archiment gallery/0E9A9527.jpg" alt="DengueRadar" loading="lazy" />
-          </div>
-          <div class="card-body">
-            <h3>DengueRadar — Dengue Risk Mapping</h3>
-            <p>Real-time AI dengue risk prediction map — 2nd Runners Up at Data Odyssey 2026 inter-university competition.</p>
-            <div class="card-tags">
-              <span class="card-tag">React</span><span class="card-tag">Node.js</span><span class="card-tag">Python</span><span class="card-tag">ML</span><span class="card-tag">Leaflet</span>
-            </div>
-            <div class="card-links">
-              <a href="dengue-radar.html">Case Study →</a>
-              <a href="http://145.223.22.182:3000/" target="_blank" rel="noopener">Live Demo →</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="project-card reveal" data-category="ai">
-          <div class="card-thumb">
-            <span class="card-category">Learning-to-Rank</span>
-            <img src="assets/images/intelligent-employee-task-allocation/Homepage.jpeg" alt="Intelligent Task Allocation System" loading="lazy" />
-          </div>
-          <div class="card-body">
-            <h3>Intelligent Task Allocation System</h3>
-            <p>Enterprise LTR machine learning system ranking candidate resources using XGBoost &amp; CatBoost with semantic embeddings.</p>
-            <div class="card-tags">
-              <span class="card-tag">Python</span><span class="card-tag">XGBoost</span><span class="card-tag">CatBoost</span><span class="card-tag">LTR</span>
-            </div>
-            <div class="card-links">
-              <a href="intelligent-employee-task-allocation.html">Case Study →</a>
-              <a href="https://github.com/chandimacbbandara/intelligent-employee-task-allocation" target="_blank" rel="noopener">GitHub →</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="project-card reveal" data-category="ai">
-          <div class="card-thumb">
-            <span class="card-category">Machine Learning</span>
-            <img src="assets/images/student-retention/Dashboard.jpeg" alt="Student Retention Analysis &amp; Prediction System" loading="lazy" />
-          </div>
-          <div class="card-body">
-            <h3>Student Retention Analysis &amp; Prediction</h3>
-            <p>End-to-end ML solution predicting student retention outcomes using a 5-Fold Stacking Ensemble with SMOTE and dynamic Gradio UI.</p>
-            <div class="card-tags">
-              <span class="card-tag">Python</span><span class="card-tag">Scikit-Learn</span><span class="card-tag">XGBoost</span><span class="card-tag">Stacking</span>
-            </div>
-            <div class="card-links">
-              <a href="student-retention-analysis.html">Case Study →</a>
-              <a href="https://huggingface.co/spaces/chandimabandara/student-retention-analysis" target="_blank" rel="noopener">Live Demo →</a>
-            </div>
-          </div>
-        </div>
-
+      <div class="projects-grid compact-projects">
+        <div class="project-card reveal" data-category="web"><div class="card-thumb"><span class="card-category">Web app</span><img src="assets/images/SCMS/Screenshot from 2026-04-30 23-38-25.png" alt="SCMS Web" loading="lazy" /></div><div class="card-body"><h3>Student Concern Management System — Web</h3><p>Centralised platform with AI moderation, role dashboards, and concern lifecycle management.</p><div class="card-tags"><span class="card-tag">Spring Boot</span><span class="card-tag">Java</span><span class="card-tag">MySQL</span></div><div class="card-links"><a href="scms-web.html">Case study →</a><a href="http://168.231.122.124:8070/" target="_blank" rel="noopener">Live demo →</a></div></div></div>
+        <div class="project-card reveal" data-category="mobile"><div class="card-thumb"><span class="card-category">Mobile app</span><img src="assets/images/SCMS-mobile/1778121987356.jpeg" alt="SCMS Mobile" loading="lazy" /></div><div class="card-body"><h3>Student Concern Management System — Mobile</h3><p>MERN-stack mobile app with JWT auth, triage workflows, and multi-role access.</p><div class="card-tags"><span class="card-tag">React Native</span><span class="card-tag">Node.js</span><span class="card-tag">MongoDB</span></div><div class="card-links"><a href="scms-mobile.html">Case study →</a></div></div></div>
+        <div class="project-card reveal" data-category="ai"><div class="card-thumb"><span class="card-category">AI / NLP</span><img src="assets/images/semantic-priority/home.png" alt="Semantic Priority" loading="lazy" /></div><div class="card-body"><h3>Semantic Priority Analysis — LMS Triage</h3><p>Transformer-based ticket classifier that intelligently prioritises LMS support requests.</p><div class="card-tags"><span class="card-tag">Python</span><span class="card-tag">Transformers</span><span class="card-tag">NLP</span></div><div class="card-links"><a href="semantic-priority.html">Case study →</a><a href="https://huggingface.co/spaces/chandimabandara/lms-priority-analyser" target="_blank" rel="noopener">Try it →</a></div></div></div>
+        <div class="project-card reveal" data-category="ai"><div class="card-thumb"><span class="card-category">Machine learning</span><img src="assets/images/stress prediction AI/Accuracy graph.png" alt="Mental Health Detection" loading="lazy" /></div><div class="card-body"><h3>Student Mental Health Early Detection</h3><p>TensorFlow MLP pipeline identifying at-risk students from academic and stress indicators.</p><div class="card-tags"><span class="card-tag">Python</span><span class="card-tag">TensorFlow</span><span class="card-tag">ML</span></div><div class="card-links"><a href="mental-health.html">Case study →</a><a href="https://huggingface.co/spaces/chandimabandara/stress-level-prediction-ai" target="_blank" rel="noopener">Try it →</a></div></div></div>
+        <div class="project-card reveal" data-category="web"><div class="card-thumb"><span class="card-category">Web app</span><img src="assets/images/VeloRent/Screenshot 2025-10-24 110126.png" alt="VeloRent" loading="lazy" /></div><div class="card-body"><h3>VeloRent — Car Rental System</h3><p>Secure rental platform with 2FA, RBAC for four roles, booking workflows, and fleet dashboards.</p><div class="card-tags"><span class="card-tag">Java</span><span class="card-tag">Spring Boot</span><span class="card-tag">MySQL</span></div><div class="card-links"><a href="velorent.html">Case study →</a></div></div></div>
+        <div class="project-card reveal" data-category="event"><div class="card-thumb"><span class="card-category">Semi-finalist</span><img src="assets/images/Tech-Triathlete/DMD00086.JPG" alt="Team Synapse at Tech-Triathlon 2026" loading="lazy" /></div><div class="card-body"><h3>Tech-Triathlon by Rootcode — Team Synapse</h3><p>Semi-finalist at Rootcode’s university competition across design, engineering, and AI.</p><div class="card-tags"><span class="card-tag">Design</span><span class="card-tag">Engineering</span><span class="card-tag">AI</span></div><div class="card-links"><a href="tech-triathlon.html">Case study →</a><a href="https://lnkd.in/p/d5DmHMsy" target="_blank" rel="noopener">LinkedIn →</a></div></div></div>
+        <div class="project-card reveal" data-category="ai"><div class="card-thumb"><span class="card-category">Learning-to-rank</span><img src="assets/images/intelligent-employee-task-allocation/Homepage.jpeg" alt="Intelligent Task Allocation System" loading="lazy" /></div><div class="card-body"><h3>Intelligent Task Allocation System</h3><p>Enterprise LTR machine learning system ranking candidate resources using XGBoost and CatBoost.</p><div class="card-tags"><span class="card-tag">Python</span><span class="card-tag">XGBoost</span><span class="card-tag">CatBoost</span></div><div class="card-links"><a href="intelligent-employee-task-allocation.html">Case study →</a><a href="https://github.com/chandimacbbandara/intelligent-employee-task-allocation" target="_blank" rel="noopener">GitHub →</a></div></div></div>
+        <div class="project-card reveal" data-category="ai"><div class="card-thumb"><span class="card-category">Machine learning</span><img src="assets/images/student-retention/Dashboard.jpeg" alt="Student Retention Analysis &amp; Prediction System" loading="lazy" /></div><div class="card-body"><h3>Student Retention Analysis &amp; Prediction</h3><p>End-to-end ML solution predicting student retention outcomes using a 5-Fold Stacking Ensemble.</p><div class="card-tags"><span class="card-tag">Python</span><span class="card-tag">Scikit-Learn</span><span class="card-tag">XGBoost</span></div><div class="card-links"><a href="student-retention-analysis.html">Case study →</a><a href="https://huggingface.co/spaces/chandimabandara/student-retention-analysis" target="_blank" rel="noopener">Live demo →</a></div></div></div>
       </div>
     </div>
   </section>

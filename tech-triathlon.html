@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Team Synapse — semi-finalist at Tech-Triathlon 2026, the design, engineering, and AI competition organised by Rootcode." />
+  <title>Tech-Triathlon 2026 | Chandima Bandara</title>
+  <script>
+    (function () {
+      var r = document.documentElement, t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (!t) t = 'dark';
+      r.dataset.theme = t; r.classList.add('js');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/lab.css" />
+  <link rel="stylesheet" href="css/observatory.css" />
+</head>
+<body>
+<div class="grain"></div>
+<div class="cursor-dot" id="cdot"></div>
+<div class="cursor-ring" id="cring"></div>
+
+<div class="page-loader">
+  <div class="loader-logo">CB<span>.</span></div>
+  <div class="loader-bar"></div>
+</div>
+
+<div id="scrollProgress"></div>
+
+<header class="site-header" id="siteHeader">
+  <nav class="wrap">
+    <a href="index.html" class="logo">chandima<span class="logo-dot">.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html#home">home</a></li>
+      <li><a href="index.html#about">about</a></li>
+      <li><a href="index.html#skills">skills</a></li>
+      <li><a href="index.html#lab">lab</a></li>
+      <li><a href="index.html#events" class="active">events</a></li>
+      <li><a href="index.html#projects">projects</a></li>
+      <li><a href="index.html#contact">contact</a></li>
+    </ul>
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      </button>
+      <button class="nav-toggle" id="burger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="mobile-panel" id="mobilePanel">
+  <a href="index.html#home">home</a>
+  <a href="index.html#about">about</a>
+  <a href="index.html#skills">skills</a>
+  <a href="index.html#lab">lab</a>
+  <a href="index.html#events">events</a>
+  <a href="index.html#projects">projects</a>
+  <a href="index.html#contact">contact</a>
+</div>
+
+<a class="back-home" href="index.html#events">← Back to Events</a>
+
+<main>
+  <section class="project-page section">
+
+    <div style="background:color-mix(in srgb, var(--accent) 10%, var(--card)); border:1px solid color-mix(in srgb, var(--accent) 28%, transparent); border-radius:12px; padding:20px 28px; margin-bottom:48px; display:flex; align-items:center; gap:20px; flex-wrap:wrap;">
+      <div style="font-size:2.4rem; line-height:1;">✦</div>
+      <div>
+        <div style="font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-bottom:4px;">Competition Achievement</div>
+        <div style="font-family:var(--display); font-weight:700; font-size:clamp(16px,2.5vw,22px); color:var(--text); line-height:1.2;">Semi-finalist — Tech-Triathlon 2026</div>
+        <div style="font-size:14px; color:var(--text-dim); margin-top:4px;">Team Synapse · Design, engineering, and AI competition by Rootcode</div>
+      </div>
+      <a href="https://tech-triathlon.rootcode.ai/" target="_blank" rel="noopener" style="margin-left:auto; font-family:var(--mono); font-size:12px; color:var(--accent); border:1px solid var(--accent); border-radius:4px; padding:8px 16px; white-space:nowrap;">Event Site ↗</a>
+    </div>
+
+    <div class="section-heading">
+      <h1>Tech-Triathlon by Rootcode</h1>
+      <p>Team Synapse reached the semi-finals of Tech-Triathlon 2026, Sri Lanka’s university competition that takes one product idea through design, engineering, and AI.</p>
+    </div>
+
+    <div class="project-detail">
+      <div class="project-text">
+        <p>
+          Tech-Triathlon, organised by Rootcode, brings university teams together for three phases:
+          a Designathon, a Hackathon, and a Datathon. Teams carry a single product from the decisions
+          and interface through working software and a data or AI challenge tied to what they built.
+        </p>
+        <ul>
+          <li>Competed as Team Synapse at Tech-Triathlon 2026.</li>
+          <li>Reached the semi-finals, recognised with a certificate of achievement from Rootcode.</li>
+          <li>Worked on-site at Rootcode across design, build, and data phases.</li>
+        </ul>
+        <div class="tag-group">
+          <span>Team Synapse</span>
+          <span>Designathon</span>
+          <span>Hackathon</span>
+          <span>Datathon</span>
+          <span>Rootcode</span>
+          <span>2026</span>
+        </div>
+        <div class="project-actions">
+          <a class="btn btn-primary" href="https://tech-triathlon.rootcode.ai/" target="_blank" rel="noopener">Event site →</a>
+          <a class="btn btn-ghost" href="https://lnkd.in/p/d5DmHMsy" target="_blank" rel="noopener">LinkedIn post ↗</a>
+        </div>
+      </div>
+      <div class="project-media">
+        <div class="image-frame">
+          <img
+            src="assets/images/Tech-Triathlete/DMD00086.JPG"
+            alt="Team Synapse in discussion at Tech-Triathlon 2026"
+            data-lightbox="tech-triathlon"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="media-section">
+      <h2>The competition</h2>
+      <p>
+        Rootcode describes Tech-Triathlon as Sri Lanka’s largest design, engineering, and AI competition
+        for undergraduates. A team stays with one idea across three rounds instead of handing it off
+        between disciplines.
+      </p>
+      <ul>
+        <li><strong>Designathon.</strong> Design the solution — product decisions, flows, interface, and experience.</li>
+        <li><strong>Hackathon.</strong> Build that design into working software.</li>
+        <li><strong>Datathon.</strong> Apply models to a data and AI challenge connected to the product.</li>
+      </ul>
+    </div>
+
+    <div class="media-section">
+      <h2>Certificate</h2>
+      <p>
+        The certificate of achievement was awarded to Chandima Bandara of Team Synapse for reaching
+        the semi-finals of Tech-Triathlon 2026.
+      </p>
+      <div style="border-radius:8px; overflow:hidden; border:1px solid var(--line-strong); max-width:720px; cursor:pointer;">
+        <img
+          src="assets/images/Tech-Triathlete/WhatsApp%20Image%202026-10-26%20at%2022.39.36.jpeg"
+          alt="Certificate of achievement for reaching the semi-finals of Tech-Triathlon 2026, awarded to Chandima Bandara of Team Synapse"
+          data-lightbox="tech-triathlon"
+          style="width:100%; display:block;"
+        />
+      </div>
+    </div>
+
+    <div class="media-section">
+      <h2>Event gallery</h2>
+      <div class="media-grid" style="display:grid; grid-template-columns:repeat(2, 1fr); gap:14px;">
+        <img src="assets/images/Tech-Triathlete/DMD00088.JPG" alt="Working session during Tech-Triathlon 2026" data-lightbox="tech-triathlon" style="width:100%; aspect-ratio:3/2; object-fit:cover; border-radius:8px; border:1px solid var(--line); cursor:pointer;" />
+        <img src="assets/images/Tech-Triathlete/DMD00107.JPG" alt="Team members building at Tech-Triathlon 2026" data-lightbox="tech-triathlon" style="width:100%; aspect-ratio:3/2; object-fit:cover; border-radius:8px; border:1px solid var(--line); cursor:pointer;" />
+        <img src="assets/images/Tech-Triathlete/DMD00113.JPG" alt="Collaboration at Rootcode during Tech-Triathlon 2026" data-lightbox="tech-triathlon" style="width:100%; aspect-ratio:3/2; object-fit:cover; border-radius:8px; border:1px solid var(--line); cursor:pointer;" />
+        <img src="assets/images/Tech-Triathlete/DMD00164.JPG" alt="Team Synapse at Tech-Triathlon 2026" data-lightbox="tech-triathlon" style="width:100%; aspect-ratio:3/2; object-fit:cover; border-radius:8px; border:1px solid var(--line); cursor:pointer;" />
+        <img src="assets/images/Tech-Triathlete/DMD00198.JPG" alt="Receiving the Tech-Triathlon 2026 semi-finalist certificate at Rootcode" data-lightbox="tech-triathlon" style="width:100%; aspect-ratio:3/2; object-fit:cover; border-radius:8px; border:1px solid var(--line); cursor:pointer;" />
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <a href="index.html" class="logo">chandima<span class="logo-dot">.</span></a>
+    <div class="footer-meta">
+      <span>© 2026 Chandima Bandara</span>
+      <span class="dot">•</span>
+      <span>Sri Lanka</span>
+      <span class="dot">•</span>
+      <span>Open to opportunities</span>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" aria-label="Close">✕</button>
+  <img class="lightbox-image" src="" alt="" />
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

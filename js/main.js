@@ -192,7 +192,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ── PROJECT FILTERS ──────────────────────────────────────── */
   const filterBtns   = document.querySelectorAll('.filter-btn');
-  const projectCards = document.querySelectorAll('.projects-grid .project-card');
+  const projectCards = document.querySelectorAll('.projects-grid .project-card, .featured-project');
   const projectRows  = document.querySelectorAll('.projects-list .project');
 
   filterBtns.forEach(btn => {

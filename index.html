@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Chandima Bandara — IT undergraduate specialising in Data Science. Building web apps, AI systems and data products." />
+  <meta property="og:title" content="Chandima Bandara — Data, code & AI" />
+  <meta property="og:description" content="IT undergraduate building full-stack products and applied AI systems." />
+  <meta property="og:image" content="https://chandimacbbandara.github.io/assets/images/chandima.png" />
+  <meta property="og:url" content="https://chandimacbbandara.github.io/" />
+  <meta property="og:type" content="website" />
   <title>Chandima Bandara — Portfolio</title>
   <script>
     /* set theme + js flag before first paint */
@@ -334,8 +339,9 @@ footer { border-top: 1px solid var(--line); padding: 1.8rem 0 2.4rem; }
   .js .reveal { opacity: 1; transform: none; }
 }
   </style>
+  <link rel="stylesheet" href="css/observatory.css" />
 </head>
-<body>
+<body class="home-page">
 
 <!-- Page loader -->
 <div class="page-loader" id="loader">
@@ -400,6 +406,11 @@ footer { border-top: 1px solid var(--line); padding: 1.8rem 0 2.4rem; }
           <span class="hs-item" id="hsClock">Colombo --:--:--</span>
           <span class="hs-item" id="hsPush">last push …</span>
         </div>
+        <div class="hero-proof reveal reveal-delay-1" aria-label="Selected proof points">
+          <div class="hero-proof-item"><b>2nd runner-up</b><span>Data Odyssey 2026</span></div>
+          <div class="hero-proof-item"><b>Semi-finalist</b><span>Rootcode Tech-Triathlon</span></div>
+          <div class="hero-proof-item"><b>Live lab</b><span>Neural net in your browser</span></div>
+        </div>
         <div class="hero-ctas">
           <a href="#projects" class="btn btn-primary">View Projects <span class="arrow">→</span></a>
           <a href="assets/docs/Chandima%20Bandara.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Download CV <span class="arrow">→</span></a>
@@ -433,7 +444,7 @@ footer { border-top: 1px solid var(--line); padding: 1.8rem 0 2.4rem; }
 <!-- ============ ABOUT ============ -->
 <section id="about">
   <div class="wrap about-grid">
-    <div class="reveal"><span class="eyebrow">01 — about</span><h2>About</h2></div>
+    <div class="reveal">    <span class="eyebrow">02 — about</span><h2>About</h2></div>
     <div class="about-copy">
       <p class="reveal"><strong>I'm an IT undergraduate at SLIIT specialising in Data Science, with a passion for full-stack software engineering, applied machine learning, and intelligent system design.</strong> I work at the intersection of code and data — building things that are fast, purposeful, and grounded in real problems.</p>
       <p class="reveal reveal-delay-1">My background spans web and mobile development (Spring Boot, React Native), classical ML (TensorFlow, scikit-learn), and modern AI tooling — RAG pipelines, LangChain, HuggingFace, FAISS. I find the whole stack interesting, from database schema to model evaluation to the interface layer on top.</p>
@@ -452,34 +463,40 @@ footer { border-top: 1px solid var(--line); padding: 1.8rem 0 2.4rem; }
 <section id="skills">
   <div class="wrap">
     <div class="skills-head reveal">
-      <span class="eyebrow">02 — skills</span>
+      <span class="eyebrow">03 — skills</span>
       <h2>Skills &amp; Technologies</h2>
       <p>Tools I reach for most often, grouped by where they sit in a typical project.</p>
     </div>
 
-    <div class="skill-group reveal">
-      <span class="cat-name">Languages</span>
-      <div class="skill-items">
-        <span class="skill-pill">Python</span><span class="skill-pill">Java</span><span class="skill-pill">JavaScript</span><span class="skill-pill">SQL</span>
-      </div>
-    </div>
-    <div class="skill-group reveal">
-      <span class="cat-name">Frameworks &amp; Tools</span>
-      <div class="skill-items">
-        <span class="skill-pill">Spring Boot</span><span class="skill-pill">React Native</span><span class="skill-pill">Node.js</span><span class="skill-pill">LangChain</span><span class="skill-pill">Gradio</span><span class="skill-pill">Thymeleaf</span><span class="skill-pill">Expo</span>
-      </div>
-    </div>
-    <div class="skill-group reveal">
-      <span class="cat-name">AI / ML &amp; Computer Vision</span>
-      <div class="skill-items">
-        <span class="skill-pill">Machine Learning</span><span class="skill-pill">TensorFlow</span><span class="skill-pill">PyTorch</span><span class="skill-pill">Scikit-learn</span><span class="skill-pill">YOLOv8</span><span class="skill-pill">OpenCV</span><span class="skill-pill">RAG Pipelines</span><span class="skill-pill">FAISS</span><span class="skill-pill">LLMs</span><span class="skill-pill">HuggingFace</span><span class="skill-pill">NLP / Transformers</span>
-      </div>
-    </div>
-    <div class="skill-group reveal">
-      <span class="cat-name">Databases &amp; DevOps</span>
-      <div class="skill-items">
-        <span class="skill-pill">MongoDB</span><span class="skill-pill">MySQL</span><span class="skill-pill">Git</span><span class="skill-pill">REST APIs</span><span class="skill-pill">Postman</span>
-      </div>
+    <div class="skill-map">
+      <article class="skill-node reveal" data-code="01 / runtime">
+        <h3>Languages</h3>
+        <p><strong>The base layer.</strong> Python for models and data, Java for production services, JavaScript for the interface.</p>
+        <div class="skill-items">
+          <span class="skill-pill">Python</span><span class="skill-pill">Java</span><span class="skill-pill">JavaScript</span><span class="skill-pill">SQL</span>
+        </div>
+      </article>
+      <article class="skill-node reveal reveal-delay-1" data-code="02 / product">
+        <h3>Frameworks &amp; tools</h3>
+        <p><strong>From schema to screen.</strong> I use these to turn an idea into a working product with a clear interface.</p>
+        <div class="skill-items">
+          <span class="skill-pill">Spring Boot</span><span class="skill-pill">React Native</span><span class="skill-pill">Node.js</span><span class="skill-pill">LangChain</span><span class="skill-pill">Gradio</span><span class="skill-pill">Thymeleaf</span><span class="skill-pill">Expo</span>
+        </div>
+      </article>
+      <article class="skill-node reveal reveal-delay-2" data-code="03 / intelligence">
+        <h3>AI / ML &amp; vision</h3>
+        <p><strong>The decision layer.</strong> Models, retrieval, and computer vision appear in DengueRadar, Resume Screening, and Car Damage Detection.</p>
+        <div class="skill-items">
+          <span class="skill-pill">Machine Learning</span><span class="skill-pill">TensorFlow</span><span class="skill-pill">PyTorch</span><span class="skill-pill">Scikit-learn</span><span class="skill-pill">YOLOv8</span><span class="skill-pill">OpenCV</span><span class="skill-pill">RAG Pipelines</span><span class="skill-pill">FAISS</span><span class="skill-pill">LLMs</span><span class="skill-pill">HuggingFace</span><span class="skill-pill">NLP / Transformers</span>
+        </div>
+      </article>
+      <article class="skill-node reveal reveal-delay-3" data-code="04 / connective tissue">
+        <h3>Data, APIs &amp; delivery</h3>
+        <p><strong>The connective tissue.</strong> Databases, REST APIs, version control, and testing keep the work usable outside the notebook.</p>
+        <div class="skill-items">
+          <span class="skill-pill">MongoDB</span><span class="skill-pill">MySQL</span><span class="skill-pill">Git</span><span class="skill-pill">REST APIs</span><span class="skill-pill">Postman</span>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -488,7 +505,7 @@ footer { border-top: 1px solid var(--line); padding: 1.8rem 0 2.4rem; }
 <section id="lab" class="lab">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow">03 — the lab</span>
+      <span class="eyebrow">01 — the lab</span>
       <h2>Live from the workbench</h2>
       <p class="lab-intro">A few things that are actually running right now: a small neural network training in your browser, and my GitHub and deployed demos reporting their own status.</p>
     </div>
@@ -503,28 +520,27 @@ footer { border-top: 1px solid var(--line); padding: 1.8rem 0 2.4rem; }
     <div class="lab-grid">
       <article class="lab-card reveal" aria-labelledby="nnTitle">
         <div class="lab-card-head">
-          <h3 id="nnTitle">Neural net, training in your browser</h3>
-          <span class="lab-badge" id="nnBadge"><i></i>training live</span>
+          <h3 id="nnTitle">Portfolio telemetry, live</h3>
+          <span class="lab-badge" id="nnBadge"><i></i>live signal</span>
         </div>
-        <div class="nn-stage"><canvas id="nnCanvas" width="480" height="480" role="img" aria-label="Decision boundary of a small neural network being trained on a 2D dataset"></canvas></div>
+         <div class="nn-stage"><canvas id="nnCanvas" width="480" height="480" role="img" aria-label="Live portfolio telemetry map showing AI and software engineering project signals"></canvas></div>
         <div class="nn-readout">
-          <div><span>step</span><b id="nnStep">0</b></div>
-          <div><span>bce loss</span><b id="nnLoss">—</b></div>
-          <div><span>train acc</span><b id="nnAcc">—</b></div>
+          <div><span>nodes online</span><b id="nnStep">9</b></div>
+          <div><span>ai systems</span><b id="nnLoss">6</b></div>
+          <div><span>software</span><b id="nnAcc">3</b></div>
         </div>
-        <canvas id="lossCanvas" width="400" height="64" role="img" aria-label="Training loss curve"></canvas>
+        <canvas id="lossCanvas" width="400" height="64" role="img" aria-label="Live portfolio activity signal"></canvas>
         <div class="nn-controls">
           <span id="nnDatasets" style="display:contents">
-            <button class="chip" data-ds="moons" aria-pressed="true">moons</button>
-            <button class="chip" data-ds="circles" aria-pressed="false">circles</button>
-            <button class="chip" data-ds="xor" aria-pressed="false">xor</button>
-            <button class="chip" data-ds="spiral" aria-pressed="false">spiral</button>
+            <button class="chip" data-ds="all" aria-pressed="true">all signals</button>
+            <button class="chip" data-ds="ai" aria-pressed="false">ai / ml</button>
+            <button class="chip" data-ds="software" aria-pressed="false">software</button>
           </span>
           <span class="sep"></span>
           <button class="chip" id="nnPlay">pause</button>
-          <button class="chip" id="nnReset">reset</button>
+          <button class="chip" id="nnReset">recenter</button>
         </div>
-        <p class="lab-note">2 → 12 → 12 → 1 · tanh · Adam · batch 32 · binary cross-entropy. Hand-written backprop in plain JavaScript, no libraries. Try “spiral” and watch the loss.</p>
+        <p class="lab-note">A live map of the projects in this portfolio. Signals are grouped by discipline and refreshed from the page’s actual project inventory — no mock API or external service required.</p>
       </article>
 
       <div class="lab-col">
@@ -558,6 +574,23 @@ footer { border-top: 1px solid var(--line); padding: 1.8rem 0 2.4rem; }
     <div class="projects-list">
       <div class="project reveal">
         <div class="project-media">
+          <img src="assets/images/Tech-Triathlete/DMD00086.JPG" alt="Team Synapse at Tech-Triathlon 2026" loading="lazy" style="object-position:center;" />
+        </div>
+        <div class="project-info">
+          <span class="index">Tech-Triathlon 2026 / Semi-finalist</span>
+          <h3>Tech-Triathlon by Rootcode — Team Synapse</h3>
+          <p>University competition organised by Rootcode across design, engineering, and AI. Our team, Synapse, reached the semi-finals of Tech-Triathlon 2026.</p>
+          <div class="project-tech"><span>Designathon</span><span>Hackathon</span><span>Datathon</span><span>Team Synapse</span></div>
+          <div class="project-links">
+            <a href="tech-triathlon.html">Case Study <span class="arrow">→</span></a>
+            <a href="https://tech-triathlon.rootcode.ai/" target="_blank" rel="noopener">Event ↗</a>
+            <a href="https://lnkd.in/p/d5DmHMsy" target="_blank" rel="noopener">LinkedIn ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project reveal">
+        <div class="project-media">
           <img src="assets/images/DenguRadar/Archiment gallery/0E9A9527.jpg" alt="DengueRadar Web App" loading="lazy" />
         </div>
         <div class="project-info">
@@ -581,7 +614,8 @@ footer { border-top: 1px solid var(--line); padding: 1.8rem 0 2.4rem; }
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow">05 — selected work</span>
-      <h2>Projects &amp; case studies</h2>
+      <h2>A field guide to<br /><em>shipped systems.</em></h2>
+      <p>Explore the products, models, and interfaces I have taken from rough idea to working proof. Each case file shows the decisions behind the build—not just the final screenshot.</p>
     </div>
 
     <div class="project-filters reveal">
@@ -591,129 +625,43 @@ footer { border-top: 1px solid var(--line); padding: 1.8rem 0 2.4rem; }
       <button class="filter-btn" data-filter="ai">ai &amp; ml</button>
     </div>
 
-    <div class="projects-list">
-
-      <div class="project reveal" data-category="web">
-        <div class="project-media"><img src="assets/images/SCMS/Screenshot from 2026-04-30 23-38-25.png" alt="SCMS Web Application" loading="lazy" /></div>
-        <div class="project-info">
-          <span class="index">01 / Web App</span>
-          <h3>Student Concern Management System — Web</h3>
-          <p>Centralised web platform for tracking student concerns end-to-end, with AI-assisted moderation, role-based dashboards, and resolution analytics.</p>
-          <div class="project-tech"><span>Spring Boot</span><span>Java</span><span>MySQL</span><span>Thymeleaf</span><span>Gemini API</span></div>
-          <div class="project-links">
-            <a href="scms-web.html">Case Study <span class="arrow">→</span></a>
-            <a href="http://168.231.122.124:8070/" target="_blank" rel="noopener">Live Demo <span class="arrow">→</span></a>
-          </div>
+    <div class="project-tracks">
+      <section class="project-track project-track-ai" aria-labelledby="aiTrackTitle">
+        <div class="track-heading reveal">
+          <div><span class="track-kicker">01 / intelligence layer</span><h3 id="aiTrackTitle">AI / ML systems</h3></div>
+          <p>Models, retrieval pipelines, and decision tools built to turn messy signals into useful outcomes.</p>
         </div>
-      </div>
-
-      <div class="project reveal" data-category="mobile">
-        <div class="project-media"><img src="assets/images/SCMS-mobile/1778121987356.jpeg" alt="SCMS Mobile App" loading="lazy" /></div>
-        <div class="project-info">
-          <span class="index">02 / Mobile App</span>
-          <h3>Student Concern Management System — Mobile</h3>
-          <p>Mobile-first companion to SCMS with JWT auth, real-time status tracking, medical triage workflows, and multi-role access across a MERN stack.</p>
-          <div class="project-tech"><span>React Native</span><span>Expo</span><span>Node.js</span><span>MongoDB</span><span>JWT</span></div>
-          <div class="project-links"><a href="scms-mobile.html">Case Study <span class="arrow">→</span></a></div>
+        <div class="track-priority">
+          <div class="project reveal" data-category="ai"><div class="project-media"><img src="assets/images/semantic-priority/home.png" alt="Semantic Priority Analyser" loading="lazy" /></div><div class="project-info"><span class="index">priority 01 / AI &amp; NLP</span><h3>Semantic Priority Analysis — LMS Support Triage</h3><p>NLP-driven triage system using transformer models to intelligently classify and prioritise LMS support tickets.</p><div class="project-tech"><span>Python</span><span>Transformers</span><span>NLP</span><span>Gradio</span></div><div class="project-links"><a href="semantic-priority.html">Case study <span class="arrow">→</span></a><a href="https://huggingface.co/spaces/chandimabandara/lms-priority-analyser" target="_blank" rel="noopener">Try it ↗</a></div></div></div>
+          <div class="project reveal reveal-delay-1" data-category="ai"><div class="project-media"><img src="assets/images/intelligent-employee-task-allocation/Homepage.jpeg" alt="Intelligent Task Allocation System" loading="lazy" /></div><div class="project-info"><span class="index">priority 02 / learning-to-rank</span><h3>Intelligent Task Allocation System</h3><p>Enterprise Learning-to-Rank ensemble system with dense semantic embeddings and domain priors to rank and allocate project tasks.</p><div class="project-tech"><span>Python</span><span>Learning-to-Rank</span><span>XGBoost</span><span>CatBoost</span><span>Gradio</span></div><div class="project-links"><a href="intelligent-employee-task-allocation.html">Case study <span class="arrow">→</span></a><a href="https://github.com/chandimacbbandara/intelligent-employee-task-allocation" target="_blank" rel="noopener">GitHub ↗</a></div></div></div>
         </div>
-      </div>
-
-      <div class="project reveal" data-category="ai">
-        <div class="project-media"><img src="assets/images/semantic-priority/home.png" alt="Semantic Priority Analyser" loading="lazy" /></div>
-        <div class="project-info">
-          <span class="index">03 / AI &amp; NLP</span>
-          <h3>Semantic Priority Analysis — LMS Support Triage</h3>
-          <p>NLP-driven triage system using transformer models to intelligently classify and prioritise LMS support tickets — reducing manual review overhead significantly.</p>
-          <div class="project-tech"><span>Python</span><span>Transformers</span><span>NLP</span><span>Gradio</span></div>
-          <div class="project-links">
-            <a href="semantic-priority.html">Case Study <span class="arrow">→</span></a>
-            <a href="https://huggingface.co/spaces/chandimabandara/lms-priority-analyser" target="_blank" rel="noopener">Try it ↗</a>
-          </div>
+        <div class="featured-work track-featured">
+          <article class="featured-project reveal" data-category="ai">
+            <img src="assets/images/resume screening/home.png" alt="AI Resume Screening System" loading="lazy" />
+            <div class="featured-copy"><span class="index">01 / AI &amp; LLM</span><h3>AI-powered resume screening</h3><p>RAG-based evaluation for matching resumes to job descriptions with semantic search and structured scoring.</p><div class="project-links"><a href="resume-screening.html">Case study <span class="arrow">→</span></a><a href="https://huggingface.co/spaces/chandimabandara/Resume-Screening-System" target="_blank" rel="noopener">Try it ↗</a></div></div>
+          </article>
+          <article class="featured-project reveal reveal-delay-1" data-category="ai">
+            <img src="https://raw.githubusercontent.com/chandimacbbandara/AI-Car-Damage-Detection-System/main/evidence/Screenshot%20from%202026-06-09%2014-32-03.png" alt="AI Car Damage Detection" loading="lazy" />
+            <div class="featured-copy"><span class="index">02 / computer vision</span><h3>AI car damage detection</h3><p>Before/after inspection pipeline using YOLOv8 detection and ResNet-18 verification.</p><div class="project-links"><a href="car-damage-detection.html">Case study <span class="arrow">→</span></a><a href="https://huggingface.co/spaces/chandimabandara/AI-Car-Damage-Detection-System" target="_blank" rel="noopener">Try it ↗</a></div></div>
+          </article>
         </div>
-      </div>
-
-      <div class="project reveal" data-category="ai">
-        <div class="project-media"><img src="assets/images/stress prediction AI/home.png" alt="Mental Health Early Detection" loading="lazy" /></div>
-        <div class="project-info">
-          <span class="index">04 / Machine Learning</span>
-          <h3>Student Mental Health Early Detection System</h3>
-          <p>End-to-end ML pipeline that identifies at-risk students from academic and stress indicators — TensorFlow MLP reaching 90.9% test accuracy.</p>
-          <div class="project-tech"><span>Python</span><span>TensorFlow</span><span>Scikit-learn</span><span>Gradio</span></div>
-          <div class="project-links">
-            <a href="mental-health.html">Case Study <span class="arrow">→</span></a>
-            <a href="https://huggingface.co/spaces/chandimabandara/stress-level-prediction-ai" target="_blank" rel="noopener">Try it ↗</a>
-          </div>
+        <div class="track-projects compact-projects">
+          <div class="project reveal" data-category="ai"><div class="project-media"><img src="assets/images/stress prediction AI/home.png" alt="Mental Health Early Detection" loading="lazy" /></div><div class="project-info"><span class="index">03 / machine learning</span><h3>Student Mental Health Early Detection System</h3><p>End-to-end ML pipeline that identifies at-risk students from academic and stress indicators — TensorFlow MLP reaching 90.9% test accuracy.</p><div class="project-tech"><span>Python</span><span>TensorFlow</span><span>Scikit-learn</span><span>Gradio</span></div><div class="project-links"><a href="mental-health.html">Case study <span class="arrow">→</span></a><a href="https://huggingface.co/spaces/chandimabandara/stress-level-prediction-ai" target="_blank" rel="noopener">Try it ↗</a></div></div></div>
+          <div class="project reveal" data-category="ai"><div class="project-media"><img src="assets/images/student-retention/Dashboard.jpeg" alt="Student Retention Analysis &amp; Prediction System" loading="lazy" /></div><div class="project-info"><span class="index">04 / stacking ensemble</span><h3>Student Retention Analysis &amp; Prediction System</h3><p>End-to-end ML solution predicting higher education retention outcomes using a 5-Fold Stacking Ensemble.</p><div class="project-tech"><span>Python</span><span>Scikit-Learn</span><span>XGBoost</span><span>Stacking Ensemble</span><span>SMOTE</span></div><div class="project-links"><a href="student-retention-analysis.html">Case study <span class="arrow">→</span></a><a href="https://huggingface.co/spaces/chandimabandara/student-retention-analysis" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/chandimacbbandara/student-retention-analysis" target="_blank" rel="noopener">GitHub ↗</a></div></div></div>
         </div>
-      </div>
+      </section>
 
-      <div class="project reveal" data-category="web">
-        <div class="project-media"><img src="assets/images/VeloRent/Screenshot 2025-10-24 110126.png" alt="VeloRent Car Rental System" loading="lazy" /></div>
-        <div class="project-info">
-          <span class="index">05 / Web App</span>
-          <h3>VeloRent — Car Rental System</h3>
-          <p>Secure car rental management platform with 2FA, RBAC for four roles, automated booking workflows, payment processing, and fleet lifecycle dashboards.</p>
-          <div class="project-tech"><span>Java</span><span>Spring Boot</span><span>MySQL</span><span>Thymeleaf</span></div>
-          <div class="project-links"><a href="velorent.html">Case Study <span class="arrow">→</span></a></div>
+      <section class="project-track project-track-se" aria-labelledby="seTrackTitle">
+        <div class="track-heading reveal">
+          <div><span class="track-kicker">02 / product layer</span><h3 id="seTrackTitle">Software engineering</h3></div>
+          <p>Reliable web, mobile, and service products where architecture, workflows, and interface meet.</p>
         </div>
-      </div>
-
-      <div class="project reveal" data-category="ai">
-        <div class="project-media"><img src="assets/images/resume screening/home.png" alt="AI Resume Screening System" loading="lazy" /></div>
-        <div class="project-info">
-          <span class="index">06 / AI &amp; LLM</span>
-          <h3>AI-Powered Resume Screening System</h3>
-          <p>RAG-based tool that auto-evaluates candidate resumes against job descriptions using LLMs, semantic search, and structured scoring — built on LangChain + FAISS.</p>
-          <div class="project-tech"><span>Python</span><span>LangChain</span><span>RAG</span><span>FAISS</span><span>LLMs</span></div>
-          <div class="project-links">
-            <a href="resume-screening.html">Case Study <span class="arrow">→</span></a>
-            <a href="https://huggingface.co/spaces/chandimabandara/Resume-Screening-System" target="_blank" rel="noopener">Try it ↗</a>
-          </div>
+        <div class="track-projects compact-projects">
+          <div class="project reveal" data-category="web"><div class="project-media"><img src="assets/images/SCMS/Screenshot from 2026-04-30 23-38-25.png" alt="SCMS Web Application" loading="lazy" /></div><div class="project-info"><span class="index">01 / web app</span><h3>Student Concern Management System — Web</h3><p>Centralised web platform for tracking student concerns end-to-end, with AI-assisted moderation, role-based dashboards, and resolution analytics.</p><div class="project-tech"><span>Spring Boot</span><span>Java</span><span>MySQL</span><span>Thymeleaf</span><span>Gemini API</span></div><div class="project-links"><a href="scms-web.html">Case study <span class="arrow">→</span></a><a href="http://168.231.122.124:8070/" target="_blank" rel="noopener">Live demo ↗</a></div></div></div>
+          <div class="project reveal" data-category="mobile"><div class="project-media"><img src="assets/images/SCMS-mobile/1778121987356.jpeg" alt="SCMS Mobile App" loading="lazy" /></div><div class="project-info"><span class="index">02 / mobile app</span><h3>Student Concern Management System — Mobile</h3><p>Mobile-first companion to SCMS with JWT auth, real-time status tracking, medical triage workflows, and multi-role access across a MERN stack.</p><div class="project-tech"><span>React Native</span><span>Expo</span><span>Node.js</span><span>MongoDB</span><span>JWT</span></div><div class="project-links"><a href="scms-mobile.html">Case study <span class="arrow">→</span></a></div></div></div>
+          <div class="project reveal" data-category="web"><div class="project-media"><img src="assets/images/VeloRent/Screenshot 2025-10-24 110126.png" alt="VeloRent Car Rental System" loading="lazy" /></div><div class="project-info"><span class="index">03 / web app</span><h3>VeloRent — Car Rental System</h3><p>Secure car rental management platform with 2FA, RBAC for four roles, automated booking workflows, payment processing, and fleet lifecycle dashboards.</p><div class="project-tech"><span>Java</span><span>Spring Boot</span><span>MySQL</span><span>Thymeleaf</span></div><div class="project-links"><a href="velorent.html">Case study <span class="arrow">→</span></a></div></div></div>
         </div>
-      </div>
-
-      <div class="project reveal" data-category="ai">
-        <div class="project-media"><img src="https://raw.githubusercontent.com/chandimacbbandara/AI-Car-Damage-Detection-System/main/evidence/Screenshot%20from%202026-06-09%2014-32-03.png" alt="AI Car Damage Detection" loading="lazy" /></div>
-        <div class="project-info">
-          <span class="index">07 / Computer Vision</span>
-          <h3>AI Car Damage Detection &amp; Verification</h3>
-          <p>Computer vision pipeline that compares before/after vehicle inspection images using YOLOv8 for detection and ResNet-18 for change verification.</p>
-          <div class="project-tech"><span>Python</span><span>YOLOv8</span><span>ResNet-18</span><span>OpenCV</span></div>
-          <div class="project-links">
-            <a href="car-damage-detection.html">Case Study <span class="arrow">→</span></a>
-            <a href="https://huggingface.co/spaces/chandimabandara/AI-Car-Damage-Detection-System" target="_blank" rel="noopener">Try it ↗</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="project reveal" data-category="ai">
-        <div class="project-media"><img src="assets/images/intelligent-employee-task-allocation/Homepage.jpeg" alt="Intelligent Task Allocation System" loading="lazy" /></div>
-        <div class="project-info">
-          <span class="index">08 / AI &amp; Learning-to-Rank</span>
-          <h3>Intelligent Task Allocation System</h3>
-          <p>Enterprise Learning-to-Rank (LTR) ensemble system (XGBoost + CatBoost YetiRank) with dense semantic embeddings and domain priors to rank and allocate project tasks to candidate resources.</p>
-          <div class="project-tech"><span>Python</span><span>Learning-to-Rank</span><span>XGBoost</span><span>CatBoost</span><span>Gradio</span></div>
-          <div class="project-links">
-            <a href="intelligent-employee-task-allocation.html">Case Study <span class="arrow">→</span></a>
-            <a href="https://github.com/chandimacbbandara/intelligent-employee-task-allocation" target="_blank" rel="noopener">GitHub ↗</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="project reveal" data-category="ai">
-        <div class="project-media"><img src="assets/images/student-retention/Dashboard.jpeg" alt="Student Retention Analysis &amp; Prediction System" loading="lazy" /></div>
-        <div class="project-info">
-          <span class="index">09 / Machine Learning &amp; Stacking</span>
-          <h3>Student Retention Analysis &amp; Prediction System</h3>
-          <p>End-to-end ML solution predicting higher education student retention outcomes (Graduate, Enrolled, Dropout) using a 5-Fold Stacking Ensemble combining LASSO, ElasticNet, XGBoost, and Gradient Boosting.</p>
-          <div class="project-tech"><span>Python</span><span>Scikit-Learn</span><span>XGBoost</span><span>Stacking Ensemble</span><span>SMOTE</span><span>Gradio</span></div>
-          <div class="project-links">
-            <a href="student-retention-analysis.html">Case Study <span class="arrow">→</span></a>
-            <a href="https://huggingface.co/spaces/chandimabandara/student-retention-analysis" target="_blank" rel="noopener">Live Demo ↗</a>
-            <a href="https://github.com/chandimacbbandara/student-retention-analysis" target="_blank" rel="noopener">GitHub ↗</a>
-          </div>
-        </div>
-      </div>
-
+      </section>
     </div>
   </div>
 </section>
@@ -734,10 +682,10 @@ footer { border-top: 1px solid var(--line); padding: 1.8rem 0 2.4rem; }
         <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M22.23 0H1.77C.8 0 0 .77 0 1.72v20.56C0 23.23.8 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.2 0 22.23 0zM7.12 20.45H3.56V9h3.56v11.45zM5.34 7.43a2.06 2.06 0 1 1 0-4.11 2.06 2.06 0 0 1 0 4.11zm15.11 13.02h-3.56v-5.6c0-1.34-.03-3.05-1.86-3.05-1.86 0-2.14 1.45-2.14 2.95v5.7H9.33V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29z"/></svg>
         LinkedIn ↗
       </a>
-      <a href="tel:0728288317">
+      <button class="phone-reveal" type="button" data-phone="072 828 8317" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-        072 828 8317 ↗
-      </a>
+        reveal phone
+      </button>
       <a href="assets/docs/Chandima%20Bandara.pdf" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
         Resume PDF ↗
@@ -847,7 +795,10 @@ footer { border-top: 1px solid var(--line); padding: 1.8rem 0 2.4rem; }
     b.addEventListener('click', function () {
       fbtns.forEach(function (x) { x.classList.toggle('active', x === b); });
       var f = b.dataset.filter;
-      $$('#projects .project').forEach(function (p) { p.classList.toggle('is-hidden', f !== 'all' && p.dataset.category !== f); });
+      $$('#projects .project, #projects .featured-project').forEach(function (p) { p.classList.toggle('is-hidden', f !== 'all' && p.dataset.category !== f); });
+      $$('#projects .project-track').forEach(function (track) {
+        track.classList.toggle('is-muted', f !== 'all' && !track.querySelector('.project:not(.is-hidden), .featured-project:not(.is-hidden)'));
+      });
     });
   });
 
@@ -1156,23 +1107,20 @@ footer { border-top: 1px solid var(--line); padding: 1.8rem 0 2.4rem; }
     .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
 
   /* ------------------------------------------------------
-     1. Neural-net playground
+     1. Live portfolio telemetry map
      ------------------------------------------------------ */
   function initNN() {
     const cv = $('#nnCanvas'), lcv = $('#lossCanvas');
     if (!cv || !lcv) return;
     const ctx = cv.getContext('2d'), lctx = lcv.getContext('2d');
-    const G = 44, grid = document.createElement('canvas');
-    grid.width = grid.height = G;
-    const gctx = grid.getContext('2d'), img = gctx.createImageData(G, G);
-
-    const SIZES = [2, 12, 12, 1];
-    let ds = 'moons', data = makeData(ds), net = new MLP(SIZES, 0.02);
-    let step = 0, ema = null, losses = [], acc = 0, frameN = 0;
-    let running = !reduced, visible = false;
-
+    const projects = [
+      ['RESUME', 'ai'], ['CAR VISION', 'ai'], ['LMS NLP', 'ai'],
+      ['MENTAL HEALTH', 'ai'], ['TASK RANKING', 'ai'], ['RETENTION', 'ai'],
+      ['SCMS WEB', 'software'], ['SCMS MOBILE', 'software'], ['VELOrent', 'software']
+    ];
     const out = { step: $('#nnStep'), loss: $('#nnLoss'), acc: $('#nnAcc') };
     const badge = $('#nnBadge'), playBtn = $('#nnPlay');
+    let active = 'all', running = !reduced, visible = false, phase = 0;
 
     function fit() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1180,123 +1128,106 @@ footer { border-top: 1px solid var(--line); padding: 1.8rem 0 2.4rem; }
       cv.width = cv.height = w;
       lcv.width = Math.max(200, Math.round(lcv.getBoundingClientRect().width * dpr));
       lcv.height = Math.round(64 * dpr);
-      draw(true);
+      draw();
     }
 
-    function accuracy() {
-      let ok = 0;
-      for (let i = 0; i < data.X.length; i++) ok += ((net.predict(data.X[i]) > 0.5) ? 1 : 0) === data.Y[i];
-      return ok / data.X.length;
-    }
-
-    function drawField() {
-      const d = img.data;
-      for (let j = 0; j < G; j++) {
-        for (let i = 0; i < G; i++) {
-          const x = (i + 0.5) / G * 2 - 1, y = 1 - (j + 0.5) / G * 2;
-          const p = net.predict([x, y]), o = (j * G + i) * 4;
-          d[o]     = accent[0] * (1 - p) + AMBER[0] * p;
-          d[o + 1] = accent[1] * (1 - p) + AMBER[1] * p;
-          d[o + 2] = accent[2] * (1 - p) + AMBER[2] * p;
-          d[o + 3] = 36 + 120 * Math.abs(2 * p - 1);
-        }
-      }
-      gctx.putImageData(img, 0, 0);
-    }
-
-    function draw(force) {
-      const W = cv.width;
-      if (force || frameN % 2 === 0) drawField();
-      ctx.clearRect(0, 0, W, W);
-      ctx.imageSmoothingEnabled = true;
-      ctx.drawImage(grid, 0, 0, W, W);
-      const r = W * 0.0125;
-      for (let i = 0; i < data.X.length; i++) {
-        const [x, y] = data.X[i], c = data.Y[i] ? AMBER : accent;
-        ctx.beginPath();
-        ctx.arc((x + 1) / 2 * W, (1 - y) / 2 * W, r, 0, 6.2832);
-        ctx.fillStyle = `rgb(${c.join(',')})`;
-        ctx.fill();
-        ctx.lineWidth = Math.max(1, W * 0.003);
-        ctx.strokeStyle = `rgba(${bg.join(',')},.85)`;
-        ctx.stroke();
-      }
-      drawLoss();
-    }
-
-    function drawLoss() {
-      const W = lcv.width, H = lcv.height;
-      lctx.clearRect(0, 0, W, H);
-      const ymax = Math.max(0.8, ...losses), pad = 4;
-      const Y = v => H - pad - (v / ymax) * (H - pad * 2);
-      // ln(2) = loss of a coin-flip classifier
-      lctx.setLineDash([4, 5]);
-      lctx.strokeStyle = 'rgba(128,128,128,.4)'; lctx.lineWidth = 1;
-      lctx.beginPath(); lctx.moveTo(0, Y(0.693)); lctx.lineTo(W, Y(0.693)); lctx.stroke();
-      lctx.setLineDash([]);
-      lctx.fillStyle = 'rgba(128,128,128,.7)';
-      lctx.font = `${Math.round(H * 0.17)}px "IBM Plex Mono", monospace`;
-      lctx.fillText('ln 2', 4, Y(0.693) - 4);
-      if (losses.length < 2) return;
-      const dx = W / 239;
-      lctx.beginPath();
-      losses.forEach((v, i) => (i ? lctx.lineTo(i * dx, Y(v)) : lctx.moveTo(0, Y(v))));
-      lctx.strokeStyle = `rgb(${accent.join(',')})`; lctx.lineWidth = 1.8 * (W / 400); lctx.stroke();
-      lctx.lineTo((losses.length - 1) * dx, H); lctx.lineTo(0, H); lctx.closePath();
-      lctx.fillStyle = `rgba(${accent.join(',')},.12)`; lctx.fill();
+    function visibleProjects() {
+      return projects.filter(p => active === 'all' || p[1] === active);
     }
 
     function readout() {
-      out.step.textContent = step.toLocaleString();
-      out.loss.textContent = ema == null ? '—' : ema.toFixed(3);
-      out.acc.textContent = (acc * 100).toFixed(1) + '%';
+      const visible = visibleProjects();
+      out.step.textContent = visible.length;
+      out.loss.textContent = visible.filter(p => p[1] === 'ai').length;
+      out.acc.textContent = visible.filter(p => p[1] === 'software').length;
+    }
+
+    function drawActivity() {
+      const W = lcv.width, H = lcv.height;
+      lctx.clearRect(0, 0, W, H);
+      lctx.strokeStyle = `rgba(${accent.join(',')},.18)`;
+      lctx.setLineDash([3, 5]); lctx.beginPath(); lctx.moveTo(0, H * .5); lctx.lineTo(W, H * .5); lctx.stroke(); lctx.setLineDash([]);
+      lctx.beginPath();
+      for (let i = 0; i < W; i++) {
+        const t = i / W * Math.PI * 7 + phase * .04;
+        const y = H * (.5 - Math.sin(t) * .2 - Math.sin(t * 2.7) * .06);
+        i ? lctx.lineTo(i, y) : lctx.moveTo(i, y);
+      }
+      lctx.strokeStyle = `rgb(${accent.join(',')})`;
+      lctx.lineWidth = Math.max(1.5, W / 260);
+      lctx.stroke();
+    }
+
+    function draw() {
+      const W = cv.width, H = cv.height, cx = W * .5, cy = H * .48;
+      const nodes = visibleProjects();
+      const radius = Math.min(W, H) * .32;
+      const scan = phase * .018;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = bgCss; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = `rgba(${accent.join(',')},.16)`;
+      ctx.lineWidth = 1;
+      [radius * .55, radius, radius * 1.32].forEach(r => { ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke(); });
+      ctx.beginPath(); ctx.moveTo(cx - radius * 1.35, cy); ctx.lineTo(cx + radius * 1.35, cy); ctx.moveTo(cx, cy - radius * 1.35); ctx.lineTo(cx, cy + radius * 1.35); ctx.stroke();
+
+      const points = nodes.map((p, i) => {
+        const a = i / Math.max(1, nodes.length) * Math.PI * 2 - Math.PI / 2;
+        return { p, x: cx + Math.cos(a) * radius, y: cy + Math.sin(a) * radius, a };
+      });
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      points.forEach(n => {
+        const color = n.p[1] === 'ai' ? accent : [131, 233, 228];
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(n.x, n.y);
+        ctx.strokeStyle = `rgba(${color.join(',')},.22)`; ctx.lineWidth = 1.2; ctx.stroke();
+        ctx.beginPath(); ctx.arc(n.x, n.y, 10 + Math.sin(phase * .05 + n.a) * 2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${color.join(',')},.08)`; ctx.fill();
+        ctx.beginPath(); ctx.arc(n.x, n.y, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = `rgb(${color.join(',')})`; ctx.fill();
+        ctx.fillStyle = `rgba(${color.join(',')},.82)`;
+        ctx.font = `${Math.max(9, Math.round(W * .021))}px "DM Mono", monospace`;
+        ctx.textAlign = n.x < cx ? 'right' : 'left';
+        ctx.fillText(n.p[0], n.x + (n.x < cx ? -12 : 12), n.y + 3);
+      });
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(scan) * radius * 1.3, cy + Math.sin(scan) * radius * 1.3);
+      ctx.strokeStyle = `rgba(${AMBER.join(',')},.85)`; ctx.lineWidth = 2; ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy, 15 + Math.sin(phase * .06) * 2, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${AMBER.join(',')},.14)`; ctx.fill();
+      ctx.beginPath(); ctx.arc(cx, cy, 6, 0, Math.PI * 2); ctx.fillStyle = `rgb(${AMBER.join(',')})`; ctx.fill();
+      ctx.restore();
+      ctx.fillStyle = `rgba(${accent.join(',')},.7)`;
+      ctx.font = `${Math.max(10, Math.round(W * .024))}px "DM Mono", monospace`;
+      ctx.textAlign = 'left'; ctx.fillText(`${active === 'all' ? 'ALL SIGNALS' : active.toUpperCase()} / LIVE`, W * .08, H * .9);
+      ctx.textAlign = 'right'; ctx.fillStyle = `rgba(${AMBER.join(',')},.7)`;
+      ctx.fillText(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }), W * .92, H * .9);
+      ctx.textAlign = 'left';
+      drawActivity(); readout();
     }
 
     function setRunning(v) {
       running = v;
-      playBtn.textContent = v ? 'pause' : 'train';
+      playBtn.textContent = v ? 'pause' : 'resume';
       badge.className = 'lab-badge' + (v ? '' : ' idle');
-      badge.lastChild.textContent = v ? 'training live' : 'paused';
-    }
-
-    function reset() {
-      net = new MLP(SIZES, 0.02);
-      step = 0; ema = null; losses = []; acc = accuracy(); frameN = 0;
-      readout(); draw(true);
+      badge.lastChild.textContent = v ? 'live signal' : 'paused';
     }
 
     function tick() {
       requestAnimationFrame(tick);
       if (!running || !visible || document.hidden) return;
-      frameN++;
-      for (let k = 0; k < 3; k++) {
-        const idx = [];
-        for (let b = 0; b < 32; b++) idx.push((Math.random() * data.X.length) | 0);
-        const l = net.trainBatch(data.X, data.Y, idx);
-        ema = ema == null ? l : ema * 0.94 + l * 0.06;
-        step++;
-      }
-      losses.push(ema);
-      if (losses.length > 240) losses.shift();
-      if (frameN % 8 === 0) acc = accuracy();
-      if (frameN % 3 === 0) readout();
-      draw(false);
+      phase++;
+      draw();
     }
 
     $$('#nnDatasets [data-ds]').forEach(b => b.addEventListener('click', () => {
-      ds = b.dataset.ds; data = makeData(ds);
+      active = b.dataset.ds;
       $$('#nnDatasets [data-ds]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-      reset();
+      draw();
     }));
     playBtn.addEventListener('click', () => setRunning(!running));
-    $('#nnReset').addEventListener('click', reset);
-
+    $('#nnReset').addEventListener('click', () => { phase = 0; draw(); });
     new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: 0.1 }).observe(cv);
     let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(fit, 150); });
-
-    setRunning(running);
-    fit(); acc = accuracy(); readout();
-    requestAnimationFrame(tick);
+    setRunning(running); fit(); requestAnimationFrame(tick);
   }
 
   /* ------------------------------------------------------
@@ -1555,6 +1486,13 @@ footer { border-top: 1px solid var(--line); padding: 1.8rem 0 2.4rem; }
      ------------------------------------------------------ */
   function boot() {
     initClock(); initCounts(); initPalette(); initNN(); initGitHub();
+    const phone = document.querySelector('.phone-reveal');
+    phone?.addEventListener('click', () => {
+      const revealed = phone.getAttribute('aria-expanded') === 'true';
+      phone.setAttribute('aria-expanded', String(!revealed));
+      phone.lastChild.textContent = revealed ? ' reveal phone' : ' 072 828 8317 ↗';
+      if (!revealed) phone.setAttribute('aria-label', 'Call 072 828 8317');
+    });
     const sp = $('#spList');
     if (sp && 'IntersectionObserver' in window) {
       const io = new IntersectionObserver(es => {
