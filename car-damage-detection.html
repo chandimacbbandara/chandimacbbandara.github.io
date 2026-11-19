@@ -4,74 +4,79 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="AI Car Damage Detection and Verification System – A computer vision pipeline using ResNet-18, ORB, and YOLOv8s to detect new vehicle damage between before/after inspection photos." />
+  <meta property="og:title" content="AI Car Damage Detection | Chandima Bandara" />
+  <meta property="og:description" content="AI Car Damage Detection and Verification System – A computer vision pipeline using ResNet-18, ORB, and YOLOv8s to detect new vehicle damage between before/after inspection photos." />
+  <meta property="og:image" content="https://chandimacbbandara.github.io/assets/images/chandima.png" />
+  <meta property="og:type" content="website" />
   <title>AI Car Damage Detection | Chandima Bandara</title>
-    <script>
-    /* set theme + js flag before first paint */
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <script>
     (function () {
       var r = document.documentElement, t = null;
       try { t = localStorage.getItem('theme'); } catch (e) {}
       if (!t) t = 'dark';
-      r.dataset.theme = t; r.classList.add('js');
+      r.dataset.theme = t;
+      r.classList.add('js');
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
-  <link rel="stylesheet" href="css/lab.css" />
-  <link rel="stylesheet" href="css/observatory.css" />
+  
 </head>
 <body>
-<div class="grain"></div>
-<div class="cursor-dot" id="cdot"></div>
-<div class="cursor-ring" id="cring"></div>
+  <!-- Page-Wide Interactive Ambient Canvas -->
+  <canvas id="pageCanvas" aria-hidden="true"></canvas>
+  <div id="scrollProgress"></div>
 
-<div class="page-loader">
-  <div class="loader-logo">CB<span>.</span></div>
-  <div class="loader-bar"></div>
-</div>
+  <!-- ============ FLOATING NAV WITH LIVE TELEMETRY ============ -->
+  <div class="nav-shell">
+    <nav class="nav-pill" id="navPill" aria-label="Primary">
+      <a href="index.html#home" class="brand">chandima<span>.</span></a>
+      <ul class="nav-menu">
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="projects.html" class="active">Projects</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="live-telemetry-pill" title="Live scroll telemetry">
+          <i></i>
+          <span id="navTelemetry">CAR DAMAGE · 0%</span>
+        </div>
+        <button class="cmd-btn" id="cmdOpenBtn" type="button" aria-label="Command palette">
+          <span id="shortcutHint">⌘K</span>
+        </button>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="icon-btn burger-btn" id="burgerBtn" type="button" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+  </div>
 
-<div id="scrollProgress"></div>
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="index.html#home">Home</a>
+    <a href="index.html#skills">Skills</a>
+    <a href="projects.html">Projects</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#contact">Contact</a>
+  </div>
 
-<header class="site-header" id="siteHeader">
-  <nav class="wrap">
-    <a href="index.html" class="logo">chandima<span class="logo-dot">.</span></a>
-        <ul class="nav-links">
-      <li><a href="index.html#home">home</a></li>
-      <li><a href="index.html#about">about</a></li>
-      <li><a href="index.html#skills">skills</a></li>
-      <li><a href="index.html#lab">lab</a></li>
-      <li><a href="index.html#events">events</a></li>
-      <li><a href="index.html#projects" class="active">projects</a></li>
-      <li><a href="index.html#contact">contact</a></li>
-    </ul>
-    <div class="header-actions">
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-      </button>
-      <button class="nav-toggle" id="burger" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </nav>
-</header>
 
-<div class="mobile-panel" id="mobilePanel">
-  <a href="index.html#home">home</a>
-  <a href="index.html#about">about</a>
-  <a href="index.html#skills">skills</a>
-  <a href="index.html#lab">lab</a>
-  <a href="index.html#events">events</a>
-  <a href="index.html#projects">projects</a>
-  <a href="index.html#contact">contact</a>
-</div>
+  <main class="project-page-main">
+    <div class="wrap">
+      <a class="back-home reveal" href="projects.html">
+        <svg class="link-icon link-icon-back" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Back to Projects
+      </a>
 
-<a class="back-home" href="index.html#projects">← Back to Projects</a>
-
-<main>
-			<section class="project-page section">
+      <section class="project-page section">
 				<div class="section-heading">
 					<h1>AI Car Damage Detection &amp; Verification System</h1>
 					<p>Computer vision pipeline for automated vehicle inspection using ResNet-18, ORB homography, and YOLOv8s.</p>
@@ -106,21 +111,20 @@
 						</div>
 						<div class="project-actions">
 							<a
-								class="btn ghost"
+								class="btn btn-ghost"
 								href="https://github.com/chandimacbbandara/AI-Car-Damage-Detection-System"
 								target="_blank"
 								rel="noopener"
 							>
-								<img src="assets/icons/github.svg" alt="GitHub" />
-								GitHub
+								<svg class="link-icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg> GitHub <svg class="link-icon link-icon-ext" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
 							</a>
 							<a
-								class="btn primary"
+								class="btn btn-primary"
 								href="https://huggingface.co/spaces/chandimabandara/AI-Car-Damage-Detection-System"
 								target="_blank"
 								rel="noopener"
 							>
-								🤗 Live Demo
+								<svg class="link-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20M12 2a14.5 14.5 0 0 1 0 20M2 12h20"/></svg> Live Demo <svg class="link-icon link-icon-ext" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
 							</a>
 						</div>
 					</div>
@@ -385,80 +389,86 @@
 					</div>
 				</div>
 			</section>
-</main>
+    </div>
+  </main>
 
-<footer>
-  <div class="wrap footer-row">
-    <a href="index.html" class="logo">chandima<span class="logo-dot">.</span></a>
-    <div class="footer-meta">
-      <span>© 2026 Chandima Bandara</span>
-      <span class="dot">•</span>
-      <span>Sri Lanka</span>
-      <span class="dot">•</span>
-      <span>Open to opportunities</span>
+  <footer>
+    <div class="wrap footer-flex">
+      <span>© 2026 Chandima Bandara · Sri Lanka</span>
+      <span>Tip: Press Ctrl / ⌘ + K anywhere to jump quickly</span>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scrollTop" type="button" aria-label="Scroll to top">↑</button>
+
+  <!-- Image Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" type="button" aria-label="Close">✕</button>
+    <img src="" alt="" id="lightboxImg" />
+  </div>
+
+  <!-- Command Palette -->
+  <div class="cmdk" id="cmdk" hidden>
+    <div class="cmdk-box" role="dialog" aria-modal="true" aria-label="Command palette">
+      <input class="cmdk-input" id="cmdkInput" type="text" placeholder="Jump to project, skill, section, or action…" autocomplete="off" />
+      <ul class="cmdk-list" id="cmdkList" role="listbox"></ul>
+      <div class="cmdk-foot">
+        <span>↑↓ Navigate</span>
+        <span>↵ Open</span>
+        <span>ESC Close</span>
+      </div>
     </div>
   </div>
-</footer>
 
-<button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
-</button>
+  <script src="js/main.js"></script>
+    <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
 
-<div class="lightbox" id="lightbox" aria-hidden="true">
-  <button class="lightbox-close" aria-label="Close">✕</button>
-  <img class="lightbox-image" src="" alt="" />
-</div>
-
-<script src="js/main.js"></script>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-
-  const isLight = () => (document.documentElement.dataset.theme || document.documentElement.getAttribute('data-theme')) === 'light';
+    const isLight = () => (document.documentElement.dataset.theme || document.documentElement.getAttribute('data-theme')) === 'light';
 
     const darkVars = {
-    background: '#10141a', primaryColor: '#141820', primaryBorderColor: 'rgba(232,234,238,0.20)',
-    primaryTextColor: '#e8eaee', lineColor: '#6ee7c8', edgeLabelBackground: '#10141a',
-    secondaryColor: '#10141a', tertiaryColor: '#0b0d10'
-  };
+      background: '#0d1016', primaryColor: '#151b26', primaryBorderColor: 'rgba(255,255,255,0.16)',
+      primaryTextColor: '#f3f4f6', lineColor: '#34d399', edgeLabelBackground: '#0d1016',
+      secondaryColor: '#0d1016', tertiaryColor: '#07080b'
+    };
     const lightVars = {
-    background: '#fbfaf6', primaryColor: '#f6f4ee', primaryBorderColor: 'rgba(22,24,29,0.24)',
-    primaryTextColor: '#16181d', lineColor: '#0b7a6b', edgeLabelBackground: '#fbfaf6',
-    secondaryColor: '#f6f4ee', tertiaryColor: '#ffffff'
-  };
+      background: '#ffffff', primaryColor: '#f1f5f9', primaryBorderColor: 'rgba(15,23,42,0.16)',
+      primaryTextColor: '#0f172a', lineColor: '#059669', edgeLabelBackground: '#ffffff',
+      secondaryColor: '#ffffff', tertiaryColor: '#fafaf8'
+    };
 
-  // Save original source before Mermaid replaces it with an SVG
-  document.querySelectorAll('.mermaid').forEach(el => {
-    el.dataset.original = el.textContent;
-  });
-
-  function initMermaid() {
-    const light = isLight();
-    mermaid.initialize({
-      startOnLoad: true,
-      theme: light ? 'default' : 'dark',
-      flowchart: { curve: 'basis', useMaxWidth: false, nodeSpacing: 60, rankSpacing: 80 },
-      themeVariables: light ? lightVars : darkVars
+    document.querySelectorAll('.mermaid').forEach(el => {
+      el.dataset.original = el.textContent;
     });
-  }
 
-  initMermaid();
-
-  document.getElementById('themeToggle')?.addEventListener('click', () => {
-    setTimeout(() => {
+    function initMermaid() {
       const light = isLight();
       mermaid.initialize({
-        startOnLoad: false,
+        startOnLoad: true,
         theme: light ? 'default' : 'dark',
         flowchart: { curve: 'basis', useMaxWidth: false, nodeSpacing: 60, rankSpacing: 80 },
         themeVariables: light ? lightVars : darkVars
       });
-      document.querySelectorAll('.mermaid').forEach(el => {
-        el.removeAttribute('data-processed');
-        el.innerHTML = el.dataset.original;
-        mermaid.run({ nodes: [el] });
-      });
-    }, 80);
-  });
-</script>
+    }
+
+    initMermaid();
+
+    window.addEventListener('themechange', () => {
+      setTimeout(() => {
+        const light = isLight();
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: light ? 'default' : 'dark',
+          flowchart: { curve: 'basis', useMaxWidth: false, nodeSpacing: 60, rankSpacing: 80 },
+          themeVariables: light ? lightVars : darkVars
+        });
+        document.querySelectorAll('.mermaid').forEach(el => {
+          el.removeAttribute('data-processed');
+          el.innerHTML = el.dataset.original;
+          mermaid.run({ nodes: [el] });
+        });
+      }, 80);
+    });
+  </script>
 </body>
 </html>

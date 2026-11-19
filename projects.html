@@ -3,138 +3,377 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="All projects by Chandima Bandara — web apps, mobile, AI & ML systems." />
+  <meta name="description" content="All projects by Chandima Bandara — full-stack applications, applied AI systems, and machine learning products." />
   <meta property="og:title" content="Projects — Chandima Bandara" />
-  <meta property="og:description" content="Selected full-stack, data science, and applied AI projects." />
+  <meta property="og:description" content="Selected full-stack, data science, and applied AI systems." />
   <meta property="og:image" content="https://chandimacbbandara.github.io/assets/images/DenguRadar/Archiment%20gallery/0E9A9527.jpg" />
+  <meta property="og:type" content="website" />
   <title>Projects — Chandima Bandara</title>
-    <script>
-    /* set theme + js flag before first paint */
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <script>
     (function () {
       var r = document.documentElement, t = null;
       try { t = localStorage.getItem('theme'); } catch (e) {}
       if (!t) t = 'dark';
-      r.dataset.theme = t; r.classList.add('js');
+      r.dataset.theme = t;
+      r.classList.add('js');
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
-  <link rel="stylesheet" href="css/lab.css" />
-  <link rel="stylesheet" href="css/observatory.css" />
 </head>
-<body class="listing-page">
+<body>
 
-<div class="grain"></div>
-<div class="cursor-dot" id="cdot"></div>
-<div class="cursor-ring" id="cring"></div>
-<div class="page-loader"><div class="loader-logo">CB<span>.</span></div><div class="loader-bar"></div></div>
-<div id="scrollProgress"></div>
+  <!-- Page-Wide Interactive Ambient Canvas -->
+  <canvas id="pageCanvas" aria-hidden="true"></canvas>
+  <div id="scrollProgress"></div>
 
-<header class="site-header" id="siteHeader">
-  <nav class="wrap">
-    <a href="index.html" class="logo">chandima<span class="logo-dot">.</span></a>
-        <ul class="nav-links">
-      <li><a href="index.html#home">home</a></li>
-      <li><a href="index.html#about">about</a></li>
-      <li><a href="index.html#skills">skills</a></li>
-      <li><a href="index.html#lab">lab</a></li>
-      <li><a href="index.html#events">events</a></li>
-      <li><a href="index.html#projects" class="active">projects</a></li>
-      <li><a href="index.html#contact">contact</a></li>
-    </ul>
-    <div class="header-actions">
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-      </button>
-      <button class="nav-toggle" id="burger" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </nav>
-</header>
+  <!-- ============ FLOATING NAV WITH LIVE TELEMETRY ============ -->
+  <div class="nav-shell">
+    <nav class="nav-pill" id="navPill" aria-label="Primary">
+      <a href="index.html#home" class="brand">chandima<span>.</span></a>
+      <ul class="nav-menu">
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="projects.html" class="active">Projects</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="live-telemetry-pill" title="Live scroll telemetry">
+          <i></i>
+          <span id="navTelemetry">01/PROJECTS · 0%</span>
+        </div>
+        <button class="cmd-btn" id="cmdOpenBtn" type="button" aria-label="Command palette">
+          <span id="shortcutHint">⌘K</span>
+        </button>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="icon-btn burger-btn" id="burgerBtn" type="button" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+  </div>
 
-<div class="mobile-panel" id="mobilePanel">
-  <a href="index.html#home">home</a>
-  <a href="index.html#about">about</a>
-  <a href="index.html#skills">skills</a>
-  <a href="index.html#lab">lab</a>
-  <a href="index.html#events">events</a>
-  <a href="index.html#projects">projects</a>
-  <a href="index.html#contact">contact</a>
-</div>
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="index.html#home">Home</a>
+    <a href="index.html#skills">Skills</a>
+    <a href="projects.html" class="active">Projects</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#contact">Contact</a>
+  </div>
 
-<main>
-  <section id="projects" class="project-index-section">
+  <main class="project-page-main">
     <div class="wrap">
-      <div class="projects-head reveal">
-        <span class="eyebrow">Portfolio index / 2026</span>
-        <h1>Work with a signal.</h1>
-        <p>Three flagship systems first. The rest of the observatory index below.</p>
+
+      <!-- Section Head & Filters -->
+      <div class="section-head reveal" style="padding-top: 1rem;">
+        <div>
+          <span class="kicker">Archive / Index</span>
+          <h1 style="font-family: var(--serif); font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1.08; font-weight: 400; margin: 0.5rem 0 1rem;">Work with a <span class="serif-italic">signal.</span></h1>
+          <p style="font-size: 1.12rem; color: var(--muted); max-width: 720px; line-height: 1.6; margin: 0;">Selected flagship competition systems, deployed full-stack products, and applied machine learning pipelines. Filter by domain or explore the technical write-ups.</p>
+        </div>
+
+        <div class="filter-pills" role="tablist" aria-label="Filter projects">
+          <button class="filter-btn active" data-filter="all" type="button">All (11)</button>
+          <button class="filter-btn" data-filter="flagship" type="button">Flagship (2)</button>
+          <button class="filter-btn" data-filter="ai" type="button">AI &amp; ML (6)</button>
+          <button class="filter-btn" data-filter="web-mobile" type="button">Web &amp; Mobile (4)</button>
+          <button class="filter-btn" data-filter="event" type="button">Events (2)</button>
+        </div>
       </div>
 
-      <div class="project-filters reveal" aria-label="Filter projects">
-        <button class="filter-btn active" data-filter="all">all</button>
-        <button class="filter-btn" data-filter="web">web apps</button>
-        <button class="filter-btn" data-filter="mobile">mobile</button>
-        <button class="filter-btn" data-filter="ai">ai &amp; ml</button>
-        <button class="filter-btn" data-filter="event">events</button>
+      <!-- TOP 2 FLAGSHIP SPECIAL EXPERIENCES -->
+      <div id="flagshipWrapper" style="margin-top: 2rem;">
+        <div class="flagship-label reveal">★ Flagship Experiences &amp; Competition Podiums</div>
+        <div class="flagship-grid">
+          <!-- 1. DengueRadar -->
+          <article class="proj-card flagship-card reveal" data-cat="flagship ai web-mobile event" data-tech="react node.js python ml leaflet">
+            <div class="proj-media">
+              <div class="badge-row">
+                <span class="proj-badge">🥉 2nd Runners Up · Data Odyssey 2026</span>
+              </div>
+              <img src="assets/images/DenguRadar/Archiment gallery/0E9A9527.jpg" alt="DengueRadar Real-Time Dengue Risk Mapping" loading="eager" />
+            </div>
+            <div class="proj-body">
+              <span class="proj-sub">Geospatial AI &amp; Outbreak Forecasting · KDU</span>
+              <h3>DengueRadar — Real-Time Dengue Risk Mapping</h3>
+              <p>AI-powered dengue risk prediction and district-level mapping platform built for the Data Odyssey 2026 inter-university competition. Visualises risk zones, weather correlations, and real-time outbreak forecasts.</p>
+              <div class="proj-tags">
+                <span>React</span><span>Node.js</span><span>Python</span><span>ML</span><span>Leaflet</span>
+              </div>
+              <div class="proj-links">
+                <a href="dengue-radar.html" class="proj-link primary">Case Study <svg class="link-icon link-icon-arr" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                <a href="http://145.223.22.182:3000/" target="_blank" rel="noopener" class="proj-link"><svg class="link-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20M12 2a14.5 14.5 0 0 1 0 20M2 12h20"/></svg> Live Demo <svg class="link-icon link-icon-ext" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+                <a href="https://github.com/chandimacbbandara/dengueradar" target="_blank" rel="noopener" class="proj-link"><svg class="link-icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg> GitHub <svg class="link-icon link-icon-ext" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Tech-Triathlon — Team Synapse -->
+          <article class="proj-card flagship-card reveal delay-1" data-cat="flagship ai web-mobile event" data-tech="designathon hackathon ai engineering">
+            <div class="proj-media">
+              <div class="badge-row">
+                <span class="proj-badge gold">🏅 Semi-Finalist · Team Synapse</span>
+              </div>
+              <img src="assets/images/Tech-Triathlete/DMD00086.JPG" alt="Team Synapse at Rootcode Tech-Triathlon 2026" loading="lazy" />
+            </div>
+            <div class="proj-body">
+              <span class="proj-sub">National Multi-Track Competition · Rootcode</span>
+              <h3>Tech-Triathlon by Rootcode — Team Synapse</h3>
+              <p>Represented SLIIT as Team Synapse at Sri Lanka's premier university competition combining UI/UX design, full-stack systems engineering, and generative AI problem solving.</p>
+              <div class="proj-tags">
+                <span>Designathon</span><span>Hackathon</span><span>GenAI</span><span>Systems</span>
+              </div>
+              <div class="proj-links">
+                <a href="tech-triathlon.html" class="proj-link primary">Case Study <svg class="link-icon link-icon-arr" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                <a href="https://tech-triathlon.rootcode.ai/" target="_blank" rel="noopener" class="proj-link"><svg class="link-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Event <svg class="link-icon link-icon-ext" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+                <a href="https://lnkd.in/p/d5DmHMsy" target="_blank" rel="noopener" class="proj-link"><svg class="link-icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn <svg class="link-icon link-icon-ext" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
 
-      <div class="featured-work">
-        <article class="featured-project reveal" data-category="event">
-          <img src="assets/images/DenguRadar/Archiment gallery/0E9A9527.jpg" alt="DengueRadar team at Data Odyssey 2026" loading="eager" />
-          <div class="featured-copy"><span class="index">01 / Data Odyssey 2026 / 2nd runners up</span><h3>DengueRadar — real-time dengue risk mapping</h3><p>AI-powered public-health mapping that turns weather, historical cases, and environmental signals into district-level risk forecasts.</p><div class="project-tech"><span>React</span><span>Node.js</span><span>Python</span><span>ML</span><span>Leaflet</span></div><div class="project-links"><a href="dengue-radar.html">Case study →</a><a href="http://145.223.22.182:3000/" target="_blank" rel="noopener">Live demo ↗</a></div></div>
-        </article>
-        <article class="featured-project reveal reveal-delay-1" data-category="ai">
-          <img src="assets/images/resume screening/home.png" alt="AI Resume Screening System" loading="lazy" />
-          <div class="featured-copy"><span class="index">02 / AI &amp; LLM</span><h3>AI-powered resume screening</h3><p>RAG-based evaluation for matching resumes to job descriptions with semantic search and structured scoring.</p><div class="project-links"><a href="resume-screening.html">Case study →</a><a href="https://huggingface.co/spaces/chandimabandara/Resume-Screening-System" target="_blank" rel="noopener">Try it ↗</a></div></div>
-        </article>
-        <article class="featured-project reveal reveal-delay-2" data-category="ai">
-          <img src="https://raw.githubusercontent.com/chandimacbbandara/AI-Car-Damage-Detection-System/main/evidence/Screenshot%20from%202026-06-09%2014-32-03.png" alt="AI Car Damage Detection" loading="lazy" />
-          <div class="featured-copy"><span class="index">03 / Computer vision</span><h3>AI car damage detection</h3><p>Before/after inspection pipeline using YOLOv8 detection and ResNet-18 verification.</p><div class="project-links"><a href="car-damage-detection.html">Case study →</a><a href="https://huggingface.co/spaces/chandimabandara/AI-Car-Damage-Detection-System" target="_blank" rel="noopener">Try it ↗</a></div></div>
-        </article>
-      </div>
+      <!-- ALL REMAINING PROJECTS GRID -->
+      <div class="projects-grid" style="margin-top: 3.5rem;">
 
-      <div class="projects-grid compact-projects">
-        <div class="project-card reveal" data-category="web"><div class="card-thumb"><span class="card-category">Web app</span><img src="assets/images/SCMS/Screenshot from 2026-04-30 23-38-25.png" alt="SCMS Web" loading="lazy" /></div><div class="card-body"><h3>Student Concern Management System — Web</h3><p>Centralised platform with AI moderation, role dashboards, and concern lifecycle management.</p><div class="card-tags"><span class="card-tag">Spring Boot</span><span class="card-tag">Java</span><span class="card-tag">MySQL</span></div><div class="card-links"><a href="scms-web.html">Case study →</a><a href="http://168.231.122.124:8070/" target="_blank" rel="noopener">Live demo →</a></div></div></div>
-        <div class="project-card reveal" data-category="mobile"><div class="card-thumb"><span class="card-category">Mobile app</span><img src="assets/images/SCMS-mobile/1778121987356.jpeg" alt="SCMS Mobile" loading="lazy" /></div><div class="card-body"><h3>Student Concern Management System — Mobile</h3><p>MERN-stack mobile app with JWT auth, triage workflows, and multi-role access.</p><div class="card-tags"><span class="card-tag">React Native</span><span class="card-tag">Node.js</span><span class="card-tag">MongoDB</span></div><div class="card-links"><a href="scms-mobile.html">Case study →</a></div></div></div>
-        <div class="project-card reveal" data-category="ai"><div class="card-thumb"><span class="card-category">AI / NLP</span><img src="assets/images/semantic-priority/home.png" alt="Semantic Priority" loading="lazy" /></div><div class="card-body"><h3>Semantic Priority Analysis — LMS Triage</h3><p>Transformer-based ticket classifier that intelligently prioritises LMS support requests.</p><div class="card-tags"><span class="card-tag">Python</span><span class="card-tag">Transformers</span><span class="card-tag">NLP</span></div><div class="card-links"><a href="semantic-priority.html">Case study →</a><a href="https://huggingface.co/spaces/chandimabandara/lms-priority-analyser" target="_blank" rel="noopener">Try it →</a></div></div></div>
-        <div class="project-card reveal" data-category="ai"><div class="card-thumb"><span class="card-category">Machine learning</span><img src="assets/images/stress prediction AI/Accuracy graph.png" alt="Mental Health Detection" loading="lazy" /></div><div class="card-body"><h3>Student Mental Health Early Detection</h3><p>TensorFlow MLP pipeline identifying at-risk students from academic and stress indicators.</p><div class="card-tags"><span class="card-tag">Python</span><span class="card-tag">TensorFlow</span><span class="card-tag">ML</span></div><div class="card-links"><a href="mental-health.html">Case study →</a><a href="https://huggingface.co/spaces/chandimabandara/stress-level-prediction-ai" target="_blank" rel="noopener">Try it →</a></div></div></div>
-        <div class="project-card reveal" data-category="web"><div class="card-thumb"><span class="card-category">Web app</span><img src="assets/images/VeloRent/Screenshot 2025-10-24 110126.png" alt="VeloRent" loading="lazy" /></div><div class="card-body"><h3>VeloRent — Car Rental System</h3><p>Secure rental platform with 2FA, RBAC for four roles, booking workflows, and fleet dashboards.</p><div class="card-tags"><span class="card-tag">Java</span><span class="card-tag">Spring Boot</span><span class="card-tag">MySQL</span></div><div class="card-links"><a href="velorent.html">Case study →</a></div></div></div>
-        <div class="project-card reveal" data-category="event"><div class="card-thumb"><span class="card-category">Semi-finalist</span><img src="assets/images/Tech-Triathlete/DMD00086.JPG" alt="Team Synapse at Tech-Triathlon 2026" loading="lazy" /></div><div class="card-body"><h3>Tech-Triathlon by Rootcode — Team Synapse</h3><p>Semi-finalist at Rootcode’s university competition across design, engineering, and AI.</p><div class="card-tags"><span class="card-tag">Design</span><span class="card-tag">Engineering</span><span class="card-tag">AI</span></div><div class="card-links"><a href="tech-triathlon.html">Case study →</a><a href="https://lnkd.in/p/d5DmHMsy" target="_blank" rel="noopener">LinkedIn →</a></div></div></div>
-        <div class="project-card reveal" data-category="ai"><div class="card-thumb"><span class="card-category">Learning-to-rank</span><img src="assets/images/intelligent-employee-task-allocation/Homepage.jpeg" alt="Intelligent Task Allocation System" loading="lazy" /></div><div class="card-body"><h3>Intelligent Task Allocation System</h3><p>Enterprise LTR machine learning system ranking candidate resources using XGBoost and CatBoost.</p><div class="card-tags"><span class="card-tag">Python</span><span class="card-tag">XGBoost</span><span class="card-tag">CatBoost</span></div><div class="card-links"><a href="intelligent-employee-task-allocation.html">Case study →</a><a href="https://github.com/chandimacbbandara/intelligent-employee-task-allocation" target="_blank" rel="noopener">GitHub →</a></div></div></div>
-        <div class="project-card reveal" data-category="ai"><div class="card-thumb"><span class="card-category">Machine learning</span><img src="assets/images/student-retention/Dashboard.jpeg" alt="Student Retention Analysis &amp; Prediction System" loading="lazy" /></div><div class="card-body"><h3>Student Retention Analysis &amp; Prediction</h3><p>End-to-end ML solution predicting student retention outcomes using a 5-Fold Stacking Ensemble.</p><div class="card-tags"><span class="card-tag">Python</span><span class="card-tag">Scikit-Learn</span><span class="card-tag">XGBoost</span></div><div class="card-links"><a href="student-retention-analysis.html">Case study →</a><a href="https://huggingface.co/spaces/chandimabandara/student-retention-analysis" target="_blank" rel="noopener">Live demo →</a></div></div></div>
+        <!-- 3. Semantic Priority Analysis -->
+        <article class="proj-card reveal" data-cat="ai" data-tech="python transformers nlp huggingface fastapi">
+          <div class="proj-media">
+            <div class="badge-row">
+              <span class="proj-badge">AI &amp; NLP</span>
+            </div>
+            <img src="assets/images/semantic-priority/home.png" alt="Semantic Priority Analysis" loading="lazy" />
+          </div>
+          <div class="proj-body">
+            <span class="proj-sub">NLP · Transformer Ticket Triage</span>
+            <h3>Semantic Priority Analysis — LMS Support Triage</h3>
+            <p>Transformer-based text classifier that analyses sentiment, urgency, and category of university student support tickets to assign priority queues dynamically.</p>
+            <div class="proj-tags">
+              <span>Python</span><span>Transformers</span><span>NLP</span><span>Hugging Face</span>
+            </div>
+            <div class="proj-links">
+              <a href="semantic-priority.html" class="proj-link primary">Case Study <svg class="link-icon link-icon-arr" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+              <a href="https://huggingface.co/spaces/chandimabandara/lms-priority-analyser" target="_blank" rel="noopener" class="proj-link"><svg class="link-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20M12 2a14.5 14.5 0 0 1 0 20M2 12h20"/></svg> Try Live <svg class="link-icon link-icon-ext" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Intelligent Task Allocation System -->
+        <article class="proj-card reveal delay-1" data-cat="ai" data-tech="python xgboost catboost lightgbm ltr optuna fastapi">
+          <div class="proj-media">
+            <div class="badge-row">
+              <span class="proj-badge">Learning-to-Rank</span>
+            </div>
+            <img src="assets/images/intelligent-employee-task-allocation/Homepage.jpeg" alt="Intelligent Task Allocation System" loading="lazy" />
+          </div>
+          <div class="proj-body">
+            <span class="proj-sub">Enterprise ML · Learning-to-Rank</span>
+            <h3>Intelligent Task Allocation System</h3>
+            <p>Dual-objective Learning-to-Rank system matching enterprise tasks to candidates using XGBoost, LightGBM, and CatBoost with 0.89 NDCG@5 performance.</p>
+            <div class="proj-tags">
+              <span>Python</span><span>XGBoost</span><span>CatBoost</span><span>Optuna</span>
+            </div>
+            <div class="proj-links">
+              <a href="intelligent-employee-task-allocation.html" class="proj-link primary">Case Study <svg class="link-icon link-icon-arr" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+              <a href="https://github.com/chandimacbbandara/intelligent-employee-task-allocation" target="_blank" rel="noopener" class="proj-link"><svg class="link-icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg> GitHub <svg class="link-icon link-icon-ext" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. AI Resume Screening -->
+        <article class="proj-card reveal delay-2" data-cat="ai" data-tech="python chromadb rag llm gradio huggingface">
+          <div class="proj-media">
+            <div class="badge-row">
+              <span class="proj-badge">RAG &amp; LLM</span>
+            </div>
+            <img src="assets/images/resume screening/home.png" alt="AI Resume Screening System" loading="lazy" />
+          </div>
+          <div class="proj-body">
+            <span class="proj-sub">GenAI · RAG Candidate Evaluation</span>
+            <h3>AI-Powered Resume Screening</h3>
+            <p>Production RAG application evaluating resumes against job descriptions with semantic embeddings, candidate-fit scoring, and structured interview prompts.</p>
+            <div class="proj-tags">
+              <span>Python</span><span>ChromaDB</span><span>RAG</span><span>LLM</span>
+            </div>
+            <div class="proj-links">
+              <a href="resume-screening.html" class="proj-link primary">Case Study <svg class="link-icon link-icon-arr" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+              <a href="https://huggingface.co/spaces/chandimabandara/Resume-Screening-System" target="_blank" rel="noopener" class="proj-link"><svg class="link-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20M12 2a14.5 14.5 0 0 1 0 20M2 12h20"/></svg> Try Live <svg class="link-icon link-icon-ext" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. AI Car Damage Detection -->
+        <article class="proj-card reveal" data-cat="ai" data-tech="python pytorch resnet-18 yolov8 orb opencv gradio">
+          <div class="proj-media">
+            <div class="badge-row">
+              <span class="proj-badge">Computer Vision</span>
+            </div>
+            <img src="https://raw.githubusercontent.com/chandimacbbandara/AI-Car-Damage-Detection-System/main/evidence/Screenshot%20from%202026-03-31%2018-08-36.png" alt="AI Car Damage Detection" loading="lazy" />
+          </div>
+          <div class="proj-body">
+            <span class="proj-sub">Computer Vision · ResNet-18 &amp; YOLOv8</span>
+            <h3>AI Car Damage Detection</h3>
+            <p>Automated vehicle inspection pipeline validating vehicle identity with ResNet-18, perspective alignment via ORB homography, and damage localisation via YOLOv8s.</p>
+            <div class="proj-tags">
+              <span>PyTorch</span><span>ResNet-18</span><span>YOLOv8</span><span>OpenCV</span>
+            </div>
+            <div class="proj-links">
+              <a href="car-damage-detection.html" class="proj-link primary">Case Study <svg class="link-icon link-icon-arr" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+              <a href="https://huggingface.co/spaces/chandimabandara/AI-Car-Damage-Detection-System" target="_blank" rel="noopener" class="proj-link"><svg class="link-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20M12 2a14.5 14.5 0 0 1 0 20M2 12h20"/></svg> Try Live <svg class="link-icon link-icon-ext" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7. Mental Health Early Detection -->
+        <article class="proj-card reveal delay-1" data-cat="ai" data-tech="python tensorflow keras mlp pandas scikit-learn">
+          <div class="proj-media">
+            <div class="badge-row">
+              <span class="proj-badge">Deep Learning</span>
+            </div>
+            <img src="assets/images/stress prediction AI/Accuracy graph.png" alt="Mental Health Prediction Accuracy" loading="lazy" />
+          </div>
+          <div class="proj-body">
+            <span class="proj-sub">Deep Learning · MLP Classifier</span>
+            <h3>Student Mental Health Early Detection System</h3>
+            <p>Multi-layer perceptron neural network detecting students at risk of depression and elevated academic stress, evaluated against multiple clinical baseline indicators.</p>
+            <div class="proj-tags">
+              <span>TensorFlow</span><span>Keras</span><span>MLP</span><span>Python</span>
+            </div>
+            <div class="proj-links">
+              <a href="mental-health.html" class="proj-link primary">Case Study <svg class="link-icon link-icon-arr" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+              <a href="https://huggingface.co/spaces/chandimabandara/stress-level-prediction-ai" target="_blank" rel="noopener" class="proj-link"><svg class="link-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20M12 2a14.5 14.5 0 0 1 0 20M2 12h20"/></svg> Try Live <svg class="link-icon link-icon-ext" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8. SCMS Web -->
+        <article class="proj-card reveal delay-2" data-cat="web-mobile" data-tech="java spring boot mysql thymeleaf bootstrap">
+          <div class="proj-media">
+            <div class="badge-row">
+              <span class="proj-badge">Enterprise Web</span>
+            </div>
+            <img src="assets/images/SCMS/Screenshot from 2026-04-30 23-38-25.png" alt="SCMS Web Platform" loading="lazy" />
+          </div>
+          <div class="proj-body">
+            <span class="proj-sub">Full-Stack · Enterprise Java Platform</span>
+            <h3>Student Concern Management System — Web</h3>
+            <p>University-scale concern tracking platform built with Spring Boot, JPA, MySQL, and role-based access for students, committee members, and academic admins.</p>
+            <div class="proj-tags">
+              <span>Spring Boot</span><span>Java</span><span>MySQL</span><span>REST</span>
+            </div>
+            <div class="proj-links">
+              <a href="scms-web.html" class="proj-link primary">Case Study <svg class="link-icon link-icon-arr" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+              <a href="http://168.231.122.124:8070/" target="_blank" rel="noopener" class="proj-link"><svg class="link-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20M12 2a14.5 14.5 0 0 1 0 20M2 12h20"/></svg> Live Demo <svg class="link-icon link-icon-ext" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 9. SCMS Mobile -->
+        <article class="proj-card reveal" data-cat="web-mobile" data-tech="react native expo node.js express mongodb jwt">
+          <div class="proj-media">
+            <div class="badge-row">
+              <span class="proj-badge">Mobile App</span>
+            </div>
+            <img src="assets/images/SCMS-mobile/1778121987356.jpeg" alt="SCMS Mobile App" loading="lazy" />
+          </div>
+          <div class="proj-body">
+            <span class="proj-sub">Cross-Platform Mobile · MERN Stack</span>
+            <h3>Student Concern Management System — Mobile</h3>
+            <p>React Native application enabling students to log grievances, track resolution stages, attach evidence, and communicate securely via JWT-authenticated REST APIs.</p>
+            <div class="proj-tags">
+              <span>React Native</span><span>Node.js</span><span>Express</span><span>MongoDB</span>
+            </div>
+            <div class="proj-links">
+              <a href="scms-mobile.html" class="proj-link primary">Case Study <svg class="link-icon link-icon-arr" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+              <a href="https://github.com/chandimacbbandara/SCMS-Mobile-App" target="_blank" rel="noopener" class="proj-link"><svg class="link-icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg> GitHub <svg class="link-icon link-icon-ext" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 10. Student Retention Analysis -->
+        <article class="proj-card reveal delay-1" data-cat="ai" data-tech="python scikit-learn xgboost catboost stacking-ensemble optuna">
+          <div class="proj-media">
+            <div class="badge-row">
+              <span class="proj-badge">Stacking Ensemble</span>
+            </div>
+            <img src="assets/images/student-retention/Dashboard.jpeg" alt="Student Retention Analysis Dashboard" loading="lazy" />
+          </div>
+          <div class="proj-body">
+            <span class="proj-sub">Predictive Analytics · Stacking Ensemble</span>
+            <h3>Student Retention Analysis &amp; Prediction System</h3>
+            <p>Comprehensive ML pipeline predicting student academic completion risk using an Optuna-tuned Stacking Ensemble of XGBoost, CatBoost, and Logistic Regression.</p>
+            <div class="proj-tags">
+              <span>Python</span><span>XGBoost</span><span>CatBoost</span><span>Ensemble</span>
+            </div>
+            <div class="proj-links">
+              <a href="student-retention-analysis.html" class="proj-link primary">Case Study <svg class="link-icon link-icon-arr" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+              <a href="https://huggingface.co/spaces/chandimabandara/student-retention-analysis" target="_blank" rel="noopener" class="proj-link"><svg class="link-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20M12 2a14.5 14.5 0 0 1 0 20M2 12h20"/></svg> Live Demo <svg class="link-icon link-icon-ext" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+              <a href="https://github.com/chandimacbbandara/student-retention-analysis" target="_blank" rel="noopener" class="proj-link"><svg class="link-icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg> GitHub <svg class="link-icon link-icon-ext" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 11. VeloRent -->
+        <article class="proj-card reveal delay-2" data-cat="web-mobile" data-tech="java spring boot react mysql 2fa rbac stripe">
+          <div class="proj-media">
+            <div class="badge-row">
+              <span class="proj-badge">Full-Stack · 2FA</span>
+            </div>
+            <img src="assets/images/VeloRent/Screenshot 2025-10-24 110126.png" alt="VeloRent Platform" loading="lazy" />
+          </div>
+          <div class="proj-body">
+            <span class="proj-sub">Enterprise Full-Stack · Spring Boot &amp; 2FA</span>
+            <h3>VeloRent — Car Rental System</h3>
+            <p>Secure commercial car rental platform featuring TOTP two-factor authentication, granular RBAC across four user tiers, vehicle tracking, and booking schedules.</p>
+            <div class="proj-tags">
+              <span>Java</span><span>Spring Boot</span><span>React</span><span>MySQL</span>
+            </div>
+            <div class="proj-links">
+              <a href="velorent.html" class="proj-link primary">Case Study <svg class="link-icon link-icon-arr" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+              <a href="https://github.com/chandimacbbandara/VeloRent" target="_blank" rel="noopener" class="proj-link"><svg class="link-icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg> GitHub <svg class="link-icon link-icon-ext" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+            </div>
+          </div>
+        </article>
+
       </div>
     </div>
-  </section>
-</main>
+  </main>
 
-<footer>
-  <div class="wrap footer-row">
-    <a href="index.html" class="logo">chandima<span class="logo-dot">.</span></a>
-    <div class="footer-meta">
-      <span>© 2026 Chandima Bandara</span>
-      <span class="dot">•</span>
-      <span>Sri Lanka</span>
-      <span class="dot">•</span>
-      <span>Open to opportunities</span>
+  <footer>
+    <div class="wrap footer-flex">
+      <span>© 2026 Chandima Bandara · Sri Lanka</span>
+      <span>Tip: Press Ctrl / ⌘ + K anywhere to jump quickly</span>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scrollTop" type="button" aria-label="Scroll to top">↑</button>
+
+  <!-- Image Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" type="button" aria-label="Close">✕</button>
+    <img src="" alt="" id="lightboxImg" />
+  </div>
+
+  <!-- Command Palette -->
+  <div class="cmdk" id="cmdk" hidden>
+    <div class="cmdk-box" role="dialog" aria-modal="true" aria-label="Command palette">
+      <input class="cmdk-input" id="cmdkInput" type="text" placeholder="Jump to project, skill, section, or action…" autocomplete="off" />
+      <ul class="cmdk-list" id="cmdkList" role="listbox"></ul>
+      <div class="cmdk-foot">
+        <span>↑↓ Navigate</span>
+        <span>↵ Open</span>
+        <span>ESC Close</span>
+      </div>
     </div>
   </div>
-</footer>
 
-<button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
-</button>
-
-<div class="lightbox" id="lightbox" aria-hidden="true">
-  <button class="lightbox-close" aria-label="Close">✕</button>
-  <img class="lightbox-image" src="" alt="" />
-</div>
-
-<script src="js/main.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
