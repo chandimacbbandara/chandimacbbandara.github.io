@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Preflight 3D — Deep Learning-Based Video Quality Assessment for 3D Reconstruction. TransitionX 2026 Finalist in collaboration with Ryseera Innovation." />
+  <title>Preflight 3D | Chandima Bandara</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <script>
+    (function () {
+      var r = document.documentElement, t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (!t) t = 'dark';
+      r.dataset.theme = t;
+      r.classList.add('js');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <canvas id="pageCanvas" aria-hidden="true"></canvas>
+  <div id="scrollProgress" aria-hidden="true"></div>
+
+  <div class="nav-shell">
+    <nav class="nav-pill" id="navPill" aria-label="Primary">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">CB</span>
+        <span>Chandima Bandara</span>
+      </a>
+
+      <ul class="nav-menu">
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="projects.html" class="active">Projects</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="cmd-btn" id="cmdOpenBtn" type="button" aria-label="Open command palette">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span id="shortcutHint">⌘K</span>
+        </button>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <a href="assets/docs/Chandima%20Bandara.pdf" target="_blank" rel="noopener" class="nav-cv-btn">Download CV</a>
+        <button class="icon-btn burger-btn" id="burgerBtn" type="button" aria-label="Open navigation menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
+    <a href="index.html#home">Home <span>01</span></a>
+    <a href="index.html#about">About <span>02</span></a>
+    <a href="index.html#skills">Skills <span>03</span></a>
+    <a href="projects.html" class="active">Projects Archive <span>04</span></a>
+    <a href="index.html#experience">Experience <span>05</span></a>
+    <a href="index.html#contact">Contact <span>06</span></a>
+    <a href="assets/docs/Chandima%20Bandara.pdf" target="_blank" rel="noopener">Download CV <span>PDF</span></a>
+  </div>
+
+  <main id="main" class="project-page-main">
+    <div class="wrap">
+      <a class="back-home reveal" href="projects.html">
+        <svg class="link-icon link-icon-back" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Back to Projects
+      </a>
+
+      <section class="project-page section">
+        <!-- Recognition Banner -->
+        <div class="callout callout-important reveal" style="margin-top:0;margin-bottom:32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--award);margin-bottom:4px;">Competition Recognition · TransitionX 2026</div>
+            <div style="font-family:var(--font-display);font-weight:700;font-size:clamp(1.1rem,2.2vw,1.45rem);color:var(--ink);">TransitionX 2026 — Finalist</div>
+            <div style="font-size:0.92rem;color:var(--ink-muted);margin-top:2px;">Developed in collaboration with <strong style="color:var(--ink);">Ryseera Innovation</strong></div>
+          </div>
+          <a href="https://transitionx.vercel.app/" target="_blank" rel="noopener" class="btn btn-secondary">TransitionX Event Site ↗</a>
+        </div>
+
+        <div class="section-heading reveal">
+          <span class="kicker">Computer Vision &amp; ML Quality Gate // 3D Reconstruction</span>
+          <h1>Preflight 3D — Video Quality Assessment for 3D Reconstruction</h1>
+          <p>A pre-flight computer vision and machine learning quality gate that evaluates whether object capture videos are suitable for 3D reconstruction before running the COLMAP pipeline.</p>
+
+          <div class="case-actions">
+            <a href="https://github.com/chandimacbbandara/preflight-3d" target="_blank" rel="noopener" class="btn btn-primary">View GitHub Repository ↗</a>
+            <a href="https://transitionx.vercel.app/" target="_blank" rel="noopener" class="btn btn-secondary">TransitionX 2026 ↗</a>
+          </div>
+        </div>
+
+        <div class="case-hero-media reveal">
+          <img src="assets/images/Transtition X/HOME.jpg" alt="TransitionX 2026 Grand Finale and Awards Ceremony stage with finalists" loading="eager" />
+        </div>
+
+        <!-- Problem & Objectives -->
+        <div class="case-split-2 reveal">
+          <div class="media-section">
+            <h2>Problem Statement</h2>
+            <p>Running Structure-from-Motion (COLMAP), NeRF, or 3D Gaussian Splatting (3DGS) on a flawed smartphone or turntable capture wastes minutes to hours of GPU/CPU compute—only to produce floating artifacts, melted geometry, or missing object backsides.</p>
+            <p>Capture defects such as motion blur, specular glare, exposure flicker, low overlap, or incomplete 360° orbits are often discovered only after an expensive reconstruction job fails.</p>
+          </div>
+
+          <div class="media-section">
+            <h2>Objectives &amp; Collaboration</h2>
+            <p>Built in collaboration with <strong>Ryseera Innovation</strong> for <strong>TransitionX 2026</strong>, Preflight 3D was designed as an early decision point right after recording:</p>
+            <ul>
+              <li>Inspect video quality in ~0.3–0.5 seconds on CPU without GPU overhead.</li>
+              <li>Detect specific capture defects across sharpness, lighting, texture, and orbit coverage.</li>
+              <li>Return a calibrated <code>0–100</code> Readiness Score and actionable retake guidance before running COLMAP.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Verified Metrics -->
+        <div class="media-section reveal">
+          <h2>Verified Dataset &amp; Model Benchmarks</h2>
+          <p>Curated <strong>40 clean object-centric sequences</strong> across 40 categories from Meta's <strong>uCO3D</strong> dataset and synthesized 6 realistic photogrammetry failure modes (<code>280</code> total labeled clips), evaluated with zero-leakage <strong>5-Fold StratifiedGroupKFold</strong> grouped by <code>sequence_id</code>.</p>
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <b>280 Clips</b>
+              <span>40 clean + 240 degraded (6 defect modes)</span>
+            </div>
+            <div class="metric-card">
+              <b>19 Features</b>
+              <span>Sharpness, light, texture &amp; orbit CV metrics</span>
+            </div>
+            <div class="metric-card">
+              <b>77.14%</b>
+              <span>7-Class CV Accuracy (SoftVoting Ensemble)</span>
+            </div>
+            <div class="metric-card">
+              <b>86.79%</b>
+              <span>Binary Readiness CV Acc (XGBoost Tuned)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- System Architecture -->
+        <div class="media-section reveal">
+          <h2>System Architecture &amp; ML Pipeline</h2>
+          <p>Preflight 3D pairs a fast CPU-first computer vision feature extractor with a two-task ensemble and a deterministic physics verification gate, served through a FastAPI backend and React 19 + Vite dashboard.</p>
+          <div class="mermaid-wrap">
+            <div class="mermaid">
+flowchart LR
+    A["Input Video<br/>2.5 FPS @ 480px ROI"] --> B["19 CV &amp; Orbit Features<br/>Laplacian, Canny, HSV, ORB, Flow, RANSAC"]
+    B --> C["7-Class Defect Model<br/>SoftVoting Ensemble (RF + XGB + LGBM)"]
+    B --> D["Binary Readiness Gate<br/>XGBoost Tuned (GOOD vs POOR)"]
+    C --> E["Hybrid Physics Gate<br/>Loop-closure &amp; lighting guardrails"]
+    D --> E
+    E --> F["Readiness Score (0-100)<br/>Verdict &amp; Retake Guidance"]
+            </div>
+          </div>
+        </div>
+
+        <!-- Technical Approach & 19 Features -->
+        <div class="media-section reveal">
+          <h2>Technical Approach — 19 CV &amp; Trajectory Features</h2>
+          <p>Frames are sampled at <code>2.5 FPS</code> (minimum 12 frames, resized to <code>480px</code> max side) inside an elliptical subject ROI (<code>68% × 72%</code> axes) to compute 19 standardized features:</p>
+          <ul>
+            <li><strong>Temporal / Sampling (2):</strong> <code>duration_sec</code>, <code>sampled_frames</code></li>
+            <li><strong>Sharpness &amp; Edges (4):</strong> <code>laplacian_var_mean</code>, <code>laplacian_var_p10</code>, <code>blurry_frame_ratio</code>, <code>edge_density_mean</code> (Canny 80/160)</li>
+            <li><strong>Lighting &amp; Glare (5):</strong> <code>brightness_mean</code>, <code>brightness_std</code>, <code>brightness_step_diff_mean</code>, <code>dark_pixel_ratio</code>, <code>specular_glare_ratio</code></li>
+            <li><strong>Surface Texture (2):</strong> <code>orb_keypoints_mean</code>, <code>orb_keypoints_min</code> (ORB <code>nfeatures=600</code>)</li>
+            <li><strong>Motion &amp; Orbit Coverage (6):</strong> <code>optical_flow_mean</code>, <code>optical_flow_max</code> (Farneback), <code>pair_match_ratio_mean</code>, <code>pair_inlier_ratio_mean</code> (BFMatcher + RANSAC), <code>cumulative_pan_px</code>, <code>loop_closure_inlier_ratio</code></li>
+          </ul>
+        </div>
+
+        <!-- Benchmark Table -->
+        <div class="media-section reveal">
+          <h2>Model Evaluation (5-Fold StratifiedGroupKFold)</h2>
+          <div class="perf-table-wrap">
+            <table class="perf-table">
+              <thead>
+                <tr>
+                  <th>Task</th>
+                  <th>Winning Model</th>
+                  <th>5-Fold CV Accuracy</th>
+                  <th>CV Macro F1</th>
+                  <th>Holdout Accuracy</th>
+                  <th>Holdout Macro F1</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="highlight-row">
+                  <td>7-Class Defect Diagnosis</td>
+                  <td>SoftVoting_Ensemble (RF + XGB + LGBM)</td>
+                  <td>77.14%</td>
+                  <td>0.7655</td>
+                  <td>76.79%</td>
+                  <td>0.7721</td>
+                </tr>
+                <tr class="highlight-row">
+                  <td>Binary Readiness Gate</td>
+                  <td>XGBoost_Tuned</td>
+                  <td>86.79%</td>
+                  <td>0.7302</td>
+                  <td>85.71%</td>
+                  <td>0.7352</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Challenges & Solutions -->
+        <div class="case-split-2 reveal">
+          <div class="media-section">
+            <h2>Challenges &amp; Solutions</h2>
+            <ul>
+              <li><strong>Data Leakage Across Video Variants:</strong> Grouped all 7 variants of each object strictly by <code>sequence_id</code> under 5-Fold <code>StratifiedGroupKFold</code> so unseen holdout objects remain completely isolated.</li>
+              <li><strong>False Positives on Real Turntables:</strong> Added a deterministic <code>_passes_physics_verification</code> gate that suppresses false incomplete-orbit or flicker warnings when loop-closure inliers and directional lighting stay within physical bounds.</li>
+            </ul>
+          </div>
+
+          <div class="media-section">
+            <h2>Technologies Used</h2>
+            <p>Full-stack ML and web architecture built for fast local or API-driven video pre-flight inspection:</p>
+            <div class="tag-group">
+              <span>Python 3.12</span>
+              <span>OpenCV</span>
+              <span>Scikit-learn</span>
+              <span>XGBoost</span>
+              <span>LightGBM</span>
+              <span>FastAPI</span>
+              <span>React 19</span>
+              <span>Vite</span>
+              <span>uCO3D Dataset</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TransitionX 2026 Gallery -->
+        <div class="media-section reveal">
+          <h2>TransitionX 2026 — Presentation &amp; Event Gallery</h2>
+          <p>Photographs from presenting Preflight 3D and the TransitionX 2026 Grand Finale &amp; Awards Ceremony.</p>
+          <div class="media-grid cols-2">
+            <div class="media-item">
+              <img src="assets/images/Transtition X/DSC08231 copy.jpg" alt="Presenting Preflight 3D — Know Before You Reconstruct at TransitionX" loading="lazy" />
+              <div class="media-caption">Pitching Preflight 3D — Video Quality Diagnostics at TransitionX</div>
+            </div>
+            <div class="media-item">
+              <img src="assets/images/Transtition X/DSC08403 copy.jpg" alt="TransitionX Recognition of Participants on stage" loading="lazy" />
+              <div class="media-caption">Recognition of Participants — TransitionX IEEE</div>
+            </div>
+            <div class="media-item">
+              <img src="assets/images/Transtition X/_MG_8245.jpg" alt="TransitionX 2026 Grand Finale and Awards Ceremony stage" loading="lazy" />
+              <div class="media-caption">TransitionX 2026 Grand Finale &amp; Awards Ceremony Stage</div>
+            </div>
+            <div class="media-item">
+              <img src="assets/images/Transtition X/_MG_8242.jpg" alt="TransitionX 2026 Tokens of Appreciation" loading="lazy" />
+              <div class="media-caption">TransitionX 2026 — SLIIT &amp; Curtin Colombo IEEE</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Related Projects -->
+        <div class="related-projects reveal">
+          <h2>Related Projects</h2>
+          <div class="related-grid">
+            <a href="car-damage-detection.html" class="related-card"><span>Computer Vision</span><strong>AI Car Damage Detection</strong><small>ResNet-18, ORB &amp; YOLOv8s inspection</small></a>
+            <a href="dengue-radar.html" class="related-card"><span>Geospatial ML</span><strong>DengueRadar</strong><small>2nd Runners Up — Data Odyssey 2026</small></a>
+            <a href="tech-triathlon.html" class="related-card"><span>Competition</span><strong>Tech-Triathlon by Rootcode</strong><small>Semi-Finalist — Team Synapse</small></a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-flex">
+      <span>© 2026 Chandima Bandara · Sri Lanka</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="projects.html">All Projects</a>
+        <a href="https://github.com/chandimacbbandara" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/chandima-bandara-b79aba301" target="_blank" rel="noopener">LinkedIn</a>
+        <span>Press Ctrl / ⌘ + K to jump</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scrollTop" type="button" aria-label="Scroll to top">↑</button>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <img src="" alt="" id="lightboxImg" />
+  </div>
+
+  <div class="cmdk" id="cmdk" hidden>
+    <div class="cmdk-box" role="dialog" aria-label="Command palette">
+      <input class="cmdk-input" id="cmdkInput" type="text" placeholder="Jump to project, section, or action…" autocomplete="off" />
+      <ul class="cmdk-list" id="cmdkList" role="listbox"></ul>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    const isLight = () => (document.documentElement.dataset.theme || 'dark') === 'light';
+    const darkVars = {
+      background: '#141B17', primaryColor: '#19221D', primaryBorderColor: 'rgba(255,255,255,0.16)',
+      primaryTextColor: '#F2F4F0', lineColor: '#8BFFB0', edgeLabelBackground: '#141B17',
+      secondaryColor: '#141B17', tertiaryColor: '#080B0A'
+    };
+    const lightVars = {
+      background: '#FFFFFF', primaryColor: '#EDF2EF', primaryBorderColor: 'rgba(11,20,16,0.16)',
+      primaryTextColor: '#0B1410', lineColor: '#0C8A68', edgeLabelBackground: '#FFFFFF',
+      secondaryColor: '#FFFFFF', tertiaryColor: '#F7F9F8'
+    };
+    document.querySelectorAll('.mermaid').forEach(el => { el.dataset.original = el.textContent; });
+    function initMermaid() {
+      const light = isLight();
+      mermaid.initialize({ startOnLoad: true, theme: light ? 'default' : 'dark', flowchart: { curve: 'basis', useMaxWidth: true }, themeVariables: light ? lightVars : darkVars });
+    }
+    initMermaid();
+    window.addEventListener('themechange', () => {
+      setTimeout(() => {
+        const light = isLight();
+        mermaid.initialize({ startOnLoad: false, theme: light ? 'default' : 'dark', flowchart: { curve: 'basis', useMaxWidth: true }, themeVariables: light ? lightVars : darkVars });
+        document.querySelectorAll('.mermaid').forEach(el => {
+          el.removeAttribute('data-processed');
+          el.innerHTML = el.dataset.original;
+          mermaid.run({ nodes: [el] });
+        });
+      }, 80);
+    });
+  </script>
+</body>
+</html>
