@@ -1,120 +1,68 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Chandima Bandara — Software Engineering undergraduate specialising in Data Science at SLIIT. Building full-stack applications, applied AI systems, and data products." />
-  <meta property="og:title" content="Chandima Bandara — Software Engineering &amp; Applied AI" />
-  <meta property="og:description" content="Software engineering undergraduate passionate about building intelligent applications, full-stack systems, and AI-powered solutions." />
-  <meta property="og:image" content="https://chandimacbbandara.github.io/assets/images/chandima.png" />
-  <meta property="og:url" content="https://chandimacbbandara.github.io/" />
-  <meta property="og:type" content="website" />
-  <title>Chandima Bandara — Software Engineering &amp; Applied AI</title>
-  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
-  <script>
-    (function () {
-      var r = document.documentElement, t = null;
-      try { t = localStorage.getItem('theme'); } catch (e) {}
-      if (!t) t = 'dark';
-      r.dataset.theme = t;
-      r.classList.add('js');
-    })();
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
-</head>
-<body>
-  <a href="#main" class="skip-link">Skip to content</a>
-  <canvas id="pageCanvas" aria-hidden="true"></canvas>
-  <div id="scrollProgress" aria-hidden="true"></div>
-
-  <div class="nav-shell">
-    <nav class="nav-pill" id="navPill" aria-label="Primary">
-      <a href="#home" class="brand">
-        <span class="brand-mark">CB</span>
-        <span>Chandima Bandara</span>
-      </a>
-
-      <ul class="nav-menu">
-        <li><a href="#home" class="active">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <button class="cmd-btn" id="cmdOpenBtn" type="button" aria-label="Open command palette">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <span id="shortcutHint">⌘K</span>
-        </button>
-        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme">
-          <svg class="sun-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-          <svg class="moon-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-        </button>
-        <a href="assets/docs/Chandima%20Bandara.pdf" target="_blank" rel="noopener" class="nav-cv-btn">Download CV</a>
-        <button class="icon-btn burger-btn" id="burgerBtn" type="button" aria-label="Open navigation menu" aria-expanded="false">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
-      </div>
-    </nav>
-  </div>
-
-  <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
-    <a href="#home">Home <span>01</span></a>
-    <a href="#about">About <span>02</span></a>
-    <a href="#skills">Skills <span>03</span></a>
-    <a href="#projects">Projects <span>04</span></a>
-    <a href="#experience">Experience <span>05</span></a>
-    <a href="#contact">Contact <span>06</span></a>
-    <a href="projects.html">All Projects Archive <span>→</span></a>
-    <a href="assets/docs/Chandima%20Bandara.pdf" target="_blank" rel="noopener">Download CV <span>PDF</span></a>
-  </div>
-
-  <main id="main">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chandima Bandara — Software Engineering Intern at Kingteza and SLIIT Data Science undergraduate building full-stack applications and applied AI systems.">
+<meta property="og:title" content="Chandima Bandara — Software Engineering &amp; Applied AI"><meta property="og:description" content="Chandima Bandara — Software Engineering Intern at Kingteza and SLIIT Data Science undergraduate building full-stack applications and applied AI systems."><meta property="og:type" content="website">
+<meta property="og:image" content="https://chandimacbbandara.github.io/assets/images/chandima.png">
+<title>Chandima Bandara — Software Engineering &amp; Applied AI</title><link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+<script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem('theme')}catch(e){}r.dataset.theme=t||'dark';r.classList.add('js')})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/experience.css">
+</head><body class="page-home">
+<a href="#main" class="skip-link">Skip to content</a><div id="scrollProgress" aria-hidden="true"></div>
+<div class="nav-shell"><nav class="nav-pill" id="navPill" aria-label="Primary navigation">
+<a href="index.html" class="brand"><span class="brand-mark">CB</span><span class="brand-name">CHANDIMA BANDARA</span></a>
+<ul class="nav-menu"><li><a href="index.html#home">Home</a></li><li><a href="index.html#about">About</a></li><li><a href="index.html#skills">Expertise</a></li><li><a href="projects.html">Selected work</a></li><li><a href="index.html#experience">Experience</a></li><li><a href="index.html#contact">Contact</a></li></ul>
+<div class="nav-actions"><span class="nav-status"><i></i> AVAILABLE FOR OPPORTUNITIES</span><button class="cmd-btn" id="cmdOpenBtn" type="button" aria-label="Open command palette"><span>⌘ K</span></button><button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme"><svg class="sun-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><svg class="moon-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg></button><a href="assets/docs/Chandima%20Bandara.pdf" class="nav-cv-btn" target="_blank" rel="noopener">Resume ↗</a><button class="icon-btn burger-btn" id="burgerBtn" type="button" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></nav></div>
+<div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation"><a href="index.html#home">Home <span>01</span></a><a href="index.html#about">About <span>02</span></a><a href="index.html#skills">Expertise <span>03</span></a><a href="projects.html">Selected work <span>04</span></a><a href="index.html#experience">Experience <span>05</span></a><a href="index.html#contact">Contact <span>06</span></a><a href="assets/docs/Chandima%20Bandara.pdf" target="_blank" rel="noopener">Resume ↗</a></div>
+<main id="main" data-page="index">
     <!-- ============ HERO ============ -->
-    <header id="home" class="hero">
-      <div class="wrap">
-        <div class="hero-inner">
-          <!-- Update availability text or remove .availability-pill if status changes -->
-          <div class="hero-status-row reveal">
-            <span class="availability-pill">
-              <span class="availability-dot" aria-hidden="true"></span>
-              Available for Software Engineering Opportunities
-            </span>
-            <span class="clock-pill" id="liveClock">Colombo · --:--:--</span>
+    <header id="home" class="hero hero-redesign">
+      <div class="wrap hero-wrap">
+        <div class="hero-layout">
+          <div class="hero-copy">
+            <div class="hero-eyebrow reveal">
+              <span class="hero-availability"><i aria-hidden="true"></i> SOFTWARE ENGINEERING INTERN</span>
+              <span class="hero-location">COLOMBO, SRI LANKA <span id="liveClock">· --:--:--</span></span>
+            </div>
+
+            <p class="hero-intro reveal delay-1">HELLO, I'M CHANDIMA BANDARA<span class="hero-intro-mark">✳</span></p>
+            <h1 class="reveal delay-1">I build digital products with <span class="text-accent">code</span> &amp; <span class="hero-outline">intelligence.</span></h1>
+            <p class="hero-lead reveal delay-2">Software Engineering Intern at Kingteza and Data Science undergraduate at SLIIT. I work across full-stack engineering, applied AI, and machine learning — turning complex ideas into useful products.</p>
+
+            <div class="hero-ctas reveal delay-2">
+              <a href="#projects" class="btn btn-primary">Explore selected work <span aria-hidden="true">↗</span></a>
+              <a href="#contact" class="btn btn-secondary">Let's talk</a>
+              <a href="assets/docs/Chandima%20Bandara.pdf" target="_blank" rel="noopener" class="hero-cv-link">View résumé ↗</a>
+            </div>
+
+            <div class="hero-socials reveal delay-3">
+              <a href="https://github.com/chandimacbbandara" target="_blank" rel="noopener">GITHUB <span>↗</span></a>
+              <a href="https://www.linkedin.com/in/chandima-bandara-b79aba301" target="_blank" rel="noopener">LINKEDIN <span>↗</span></a>
+              <span class="hero-live" id="heroGitPulse">GITHUB · SYNCING</span>
+            </div>
           </div>
 
-          <h1 class="reveal delay-1">Engineering ideas into <span class="text-accent">intelligent</span> experiences.</h1>
-
-          <p class="hero-lead reveal delay-2">
-            I'm Chandima Bandara — a software engineering undergraduate passionate about building intelligent applications, full-stack systems, and AI-powered solutions.
-          </p>
-
-          <div class="hero-ctas reveal delay-2">
-            <a href="#projects" class="btn btn-primary">Explore My Work</a>
-            <a href="#contact" class="btn btn-secondary">Let's Connect</a>
-            <a href="assets/docs/Chandima%20Bandara.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Download CV</a>
-          </div>
-
-          <div class="hero-meta-bar reveal delay-3">
-            <a href="https://github.com/chandimacbbandara" target="_blank" rel="noopener" class="hero-meta-link">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-              GitHub ↗
-            </a>
-            <span class="hero-meta-sep" aria-hidden="true"></span>
-            <a href="https://www.linkedin.com/in/chandima-bandara-b79aba301" target="_blank" rel="noopener" class="hero-meta-link">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-              LinkedIn ↗
-            </a>
-            <span class="hero-meta-sep" aria-hidden="true"></span>
-            <span class="live-stat-tag" id="heroGitPulse">github: loading…</span>
-            <span class="hero-meta-sep" aria-hidden="true"></span>
-            <span class="live-stat-tag" id="heroHfPulse">hf spaces: loading…</span>
-          </div>
+          <aside class="hero-visual reveal delay-2" aria-label="Profile and selected achievements">
+            <div class="hero-visual-top"><span>PORTFOLIO / 2026</span><span class="hero-visual-index">01 — 04</span></div>
+            <div class="hero-photo-wrap">
+              <img src="assets/images/chandima.png" alt="Portrait of Chandima Bandara" fetchpriority="high" />
+              <div class="hero-photo-shade"></div>
+              <div class="hero-photo-caption"><span>BUILDING WHAT'S NEXT</span><strong>Curiosity into capability.</strong></div>
+              <span class="hero-photo-stamp">CB<span>✳</span></span>
+            </div>
+            <div class="hero-proof-grid">
+              <div class="hero-proof"><strong>AI<span>+</span></strong><small>Applied intelligence</small></div>
+              <div class="hero-proof"><strong>WEB<span>+</span></strong><small>Full-stack systems</small></div>
+              <div class="hero-proof"><strong>ML<span>+</span></strong><small>Data-driven thinking</small></div>
+            </div>
+            <div class="hero-visual-bottom"><span>SOFTWARE ENGINEERING</span><span>·</span><span>DATA SCIENCE</span></div>
+          </aside>
+        </div>
+        <div class="hero-bottomline reveal delay-3">
+          <span>SCROLL TO EXPLORE</span><span class="hero-scroll-line"></span><span>01 / INTRODUCTION</span>
         </div>
       </div>
     </header>
@@ -703,7 +651,7 @@
           <div>
             <span class="kicker">06 // Contact</span>
             <h2>Have an idea? <span class="text-accent">Let's build something meaningful.</span></h2>
-            <p>Open to software engineering and AI/ML internships, junior engineering roles, and collaborations on interesting technical problems.</p>
+            <p>Open to thoughtful collaborations and conversations around software engineering, applied AI, and building useful products.</p>
             <div class="email-actions">
               <a href="mailto:chandimacbbandara@gmail.com" class="btn btn-primary">chandimacbbandara@gmail.com ↗</a>
               <button type="button" class="btn btn-secondary" id="copyEmailBtn">Copy email</button>
@@ -732,32 +680,16 @@
       </div>
     </section>
   </main>
-
-  <footer>
-    <div class="wrap footer-flex">
-      <span>© 2026 Chandima Bandara · Sri Lanka</span>
-      <div class="footer-links">
-        <a href="projects.html">All Projects</a>
-        <a href="https://github.com/chandimacbbandara" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/chandima-bandara-b79aba301" target="_blank" rel="noopener">LinkedIn</a>
-        <span>Press Ctrl / ⌘ + K to jump</span>
-      </div>
-    </div>
-  </footer>
-
-  <button class="scroll-top" id="scrollTop" type="button" aria-label="Scroll to top">↑</button>
-
-  <div class="lightbox" id="lightbox" aria-hidden="true">
-    <img src="" alt="" id="lightboxImg" />
-  </div>
-
-  <div class="cmdk" id="cmdk" hidden>
-    <div class="cmdk-box" role="dialog" aria-label="Command palette">
-      <input class="cmdk-input" id="cmdkInput" type="text" placeholder="Jump to project, section, or action…" autocomplete="off" />
-      <ul class="cmdk-list" id="cmdkList" role="listbox"></ul>
-    </div>
-  </div>
-
-  <script src="js/main.js"></script>
-</body>
-</html>
+<footer class="site-footer"><div class="wrap footer-inner"><div><a class="footer-brand" href="index.html">CB<span>.</span></a><p>Building useful things at the intersection of software & intelligence.</p></div><div class="footer-links"><a href="projects.html">Work archive</a><a href="https://github.com/chandimacbbandara" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/chandima-bandara-b79aba301" target="_blank" rel="noopener">LinkedIn ↗</a><a href="mailto:chandimabandara@gmail.com">Email ↗</a></div><small>© 2026 Chandima Bandara · Sri Lanka</small></div></footer>
+<button class="scroll-top" id="scrollTop" type="button" aria-label="Scroll to top">↑</button><div class="lightbox" id="lightbox" aria-hidden="true"><img src="" alt="" id="lightboxImg" /></div><div class="cmdk" id="cmdk" hidden><div class="cmdk-box" role="dialog" aria-label="Command palette"><input class="cmdk-input" id="cmdkInput" type="text" placeholder="Jump to a section or project…" autocomplete="off" /><ul class="cmdk-list" id="cmdkList" role="listbox"></ul></div></div>
+<script src="js/main.js"></script>
+<script>
+    (function () {
+      var r = document.documentElement, t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (!t) t = 'dark';
+      r.dataset.theme = t;
+      r.classList.add('js');
+    })();
+  </script>
+</body></html>
